@@ -1,8 +1,6 @@
 import type { Profile } from '../types'
-import { useState } from 'react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { IconMapPin, IconMail } from '@/components/icons'
 import RevealText from './RevealText'
 import Reveal from './Reveal'
@@ -13,14 +11,6 @@ interface AboutProps {
 }
 
 export default function About({ profile, projectCount }: AboutProps) {
-  const [avatarError, setAvatarError] = useState(false)
-  const resolveAsset = (path: string) => {
-    if (!path) return path
-    if (path.startsWith('http')) return path
-    const base = import.meta.env.BASE_URL || '/'
-    return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
-  }
-  
   // Calculate years of experience dynamically
   const calculateYearsExperience = () => {
     if (!profile.career?.startDate) return '5+'
@@ -62,18 +52,9 @@ export default function About({ profile, projectCount }: AboutProps) {
               <Card>
                 <CardHeader className="pb-4">
                   <div className="flex items-center gap-4">
-                    <Avatar className="w-12 h-12">
-                      <AvatarImage
-                        src={resolveAsset(profile.avatar)}
-                        alt={profile.name}
-                        referrerPolicy="no-referrer"
-                        onError={() => setAvatarError(true)}
-                        style={avatarError ? { display: 'none' } : undefined}
-                      />
-                      <AvatarFallback className={`bg-primary/20 text-primary font-mono text-sm font-bold ${avatarError ? '' : 'hidden'}`}>
-                        {profile.name.split(' ').map(n => n[0]).join('')}
-                      </AvatarFallback>
-                    </Avatar>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary font-display text-sm font-bold text-background shadow-glow">
+                      {profile.name.split(' ').map(n => n[0]).join('')}
+                    </div>
                     <div>
                       <RevealText as="h3" text={profile.name} className="text-xl font-display font-semibold text-text-primary" />
                       <p className="text-text-secondary font-mono">{profile.role}</p>

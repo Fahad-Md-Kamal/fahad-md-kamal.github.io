@@ -103,6 +103,10 @@
         "Claude drafts the note",
         "Clinician reviews & approves",
         "Patient record"
+      ],
+      "lessons": [
+        "Treat AI output as a draft, never a decision: keeping a clinician in the approval loop shaped the whole workflow, not just the UI.",
+        "Build privacy in from day one. Encryption, audit trails and consent control are far harder to retrofit than to design in."
       ]
     },
     {
@@ -204,6 +208,10 @@
         "Go + Gin API",
         "Deny-first IAM check",
         "PostgreSQL + Redis"
+      ],
+      "lessons": [
+        "A deny-first permission model is easy to reason about and safe by default, but it needs good tooling. That is why I built IAM Studio instead of asking people to edit raw JSON policies.",
+        "Payment webhooks must be verified and idempotent, or payment and ledger data drift apart."
       ]
     },
     {
@@ -289,6 +297,10 @@
         "Django/DRF core + SQS worker",
         "Elasticsearch search",
         "Redis Pub/Sub updates"
+      ],
+      "lessons": [
+        "Match the datastore to the query. Moving search-heavy threat-intelligence lookups to Elasticsearch is what improved API response times.",
+        "Splitting a monolith into a core and small FastAPI services works best when each service has one clear job."
       ]
     },
     {
@@ -376,6 +388,10 @@
         "Celery + Redis",
         "PostgreSQL / MySQL",
         "Push service to users"
+      ],
+      "lessons": [
+        "Model multi-tenancy in the auth layer early. The Apps → Channels → Workgroups → Users hierarchy made permissions predictable as tenants grew.",
+        "Rent infrastructure that is not your differentiator. A hosted push service was simpler to run than operating real-time connections in-house."
       ]
     },
     {
@@ -452,6 +468,10 @@
         "Flutter app",
         "Django REST API",
         "PostgreSQL on RDS"
+      ],
+      "lessons": [
+        "Design the schema around how the data will be queried. Keeping appointments, reports and nutrition tracking independent avoided duplicating patient data.",
+        "For a mobile product, a simple and reliable API matters more than clever architecture."
       ]
     },
     {
@@ -533,6 +553,10 @@
         "OpenCV larvae triage",
         "Authority review",
         "Field-staff dispatch"
+      ],
+      "lessons": [
+        "A simple, explainable model (a classical OpenCV classifier) is often the right first step for triage when a human reviews the result anyway.",
+        "Model workflow states independently. Case status worked better as separate solved and approved flags than as one field."
       ]
     },
     {
@@ -606,6 +630,10 @@
         "PostGIS (reference + ledger)",
         "Parallel queries",
         "Map heat-maps"
+      ],
+      "lessons": [
+        "A dynamic dataset registry turns a code change into a configuration change, which let new datasets plug in quickly.",
+        "Pick the parallelism that fits the work: threads for I/O-bound queries, processes for CPU-bound bucketing."
       ]
     },
     {
@@ -692,6 +720,10 @@
         "Lambda → geoparquet",
         "Athena queries",
         "Django API + PostGIS"
+      ],
+      "lessons": [
+        "Move heavy work off the request path. An S3 → SQS → Lambda pipeline kept uploads and conversion separate from the API.",
+        "Security reviews pay off. Catching a query-builder injection risk early is much cheaper than finding it in production."
       ]
     }
   ],
@@ -775,6 +807,10 @@
         "RAG retrieval (LangChain)",
         "Azure OpenAI",
         "Structured report"
+      ],
+      "lessons": [
+        "Putting speech-to-text before retrieval and generation kept each step simple to test and improve.",
+        "RAG keeps knowledge updates flexible without retraining, and workflow automation saved far more time than polishing a single model output."
       ]
     }
   ],

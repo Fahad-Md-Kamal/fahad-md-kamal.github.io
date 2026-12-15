@@ -9,7 +9,6 @@ export interface Profile {
   email: string;
   phone: string;
   website: string;
-  avatar: string;
   resumeUrl: string;
   resumeFallbackUrl?: string;
   contact: {
@@ -161,6 +160,7 @@ export interface Project {
   role?: string;
   headlineMetrics?: { value: string; label: string }[];
   flow?: string[];
+  lessons?: string[];
   links: ProjectLinks;
   // Legacy support for old format
   features?: string[];

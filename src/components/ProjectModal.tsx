@@ -361,6 +361,20 @@ export default function ProjectModal({ project, onClose, position, prev, next, o
               </section>
             )}
 
+
+            {project.lessons && project.lessons.length > 0 && (
+              <section className="rounded-2xl border border-primary/25 bg-primary/[0.05] p-4 sm:p-5">
+                <SectionHeading Icon={IconLightbulb}>What I learned</SectionHeading>
+                <ul className="space-y-2.5">
+                  {project.lessons.map(lesson => (
+                    <li key={lesson} className="flex items-start gap-3 text-sm leading-relaxed text-text-secondary">
+                      <IconCheck width={15} height={15} className="mt-0.5 shrink-0 text-primary" />
+                      <span>{lesson}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           <aside className="min-w-0 space-y-4">

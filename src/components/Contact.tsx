@@ -16,15 +16,6 @@ interface ContactProps {
 }
 
 export default function Contact({ profile }: ContactProps) {
-  const resolveAsset = (path: string) => {
-    if (!path) return path
-    if (path.startsWith('http')) return path
-    const base = import.meta.env.BASE_URL || '/'
-    return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
-  }
-
-  const [avatarError, setAvatarError] = useState(false)
-
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -124,19 +115,9 @@ export default function Contact({ profile }: ContactProps) {
               <Card>
                 <CardContent className="flex items-center gap-4 px-4 pb-4 pt-4">
                   <div className="w-14 h-14 rounded-full overflow-hidden border border-border/60 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center flex-shrink-0">
-                    {!avatarError ? (
-                      <img
-                        src={resolveAsset(profile.avatar)}
-                        alt={profile.name}
-                        className="w-full h-full object-cover"
-                        referrerPolicy="no-referrer"
-                        onError={() => setAvatarError(true)}
-                      />
-                    ) : (
-                      <span className="text-primary font-display font-bold">
-                        {profile.name.split(' ').map(n => n[0]).join('')}
-                      </span>
-                    )}
+                    <span className="text-primary font-display font-bold">
+                      {profile.name.split(' ').map(n => n[0]).join('')}
+                    </span>
                   </div>
                   <div>
                     <p className="text-sm font-display text-text-primary">{profile.name}</p>

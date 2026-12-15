@@ -11,12 +11,6 @@ interface HeroProps {
   projectCount: number
 }
 
-const resolveAsset = (path: string) => {
-  if (!path || path.startsWith('http')) return path
-  const base = import.meta.env.BASE_URL || '/'
-  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
-}
-
 export default function Hero({ profile }: HeroProps) {
   const years = profile.career?.startDate
     ? Math.floor((Date.now() - new Date(profile.career.startDate).getTime()) / (1000 * 60 * 60 * 24 * 365.25))
@@ -112,11 +106,10 @@ export default function Hero({ profile }: HeroProps) {
 
           <div className="order-1 md:order-2 flex justify-center animate-fade-in">
             <div className="relative">
-              <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/30 to-secondary/30 blur-3xl" />
+              <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-primary/25 to-secondary/25 blur-3xl" />
               <ParticlePortrait
-                src={resolveAsset(profile.avatar)}
-                alt={profile.name}
-                className="relative w-[13rem] h-[13rem] sm:w-[16rem] sm:h-[16rem] md:w-[20rem] md:h-[20rem] touch-pan-y"
+                alt={`${profile.name}, drawn in particles`}
+                className="relative w-[16rem] h-[16rem] sm:w-[20rem] sm:h-[20rem] md:w-[26rem] md:h-[26rem] touch-pan-y"
               />
             </div>
           </div>
