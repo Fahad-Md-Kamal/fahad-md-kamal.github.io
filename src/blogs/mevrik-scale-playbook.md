@@ -1,52 +1,42 @@
 ---
-title: Scaling Mevrik’s AI Customer Experience Platform to 10K+ Concurrent Users
+title: Scaling Mevrik’s Customer Engagement Platform to 3K+ Daily Concurrent Users
 date: 2026-02-10
-excerpt: How we kept 99.9% uptime while serving telecom-scale chat traffic with Django, FastAPI, Kafka, and WebSockets.
-tags: [mevrik, scalability, architecture, kafka, django, fastapi, websockets]
+excerpt: How we kept 99.9% availability for a multi-tenant omnichannel platform with Django, FastAPI, Celery, and a hosted push service.
+tags: [mevrik, scalability, architecture, celery, django, fastapi, multi-tenancy]
 ---
 
 ## Context
-At **Mevrik DCX** we needed an AI-powered customer experience platform that could handle **10,000+ concurrent users** and **10M+ conversations per month** for large telecom and enterprise clients. The stack had to deliver real-time chat, NLP-driven bots, and multi-tenant onboarding—without sacrificing reliability or cost control.
+At **Mevrik DCX** I worked on the backend of an omnichannel customer engagement platform: digital customer care, asynchronous processing, and real-time interaction across many tenants. The platform served **3,000+ concurrent users daily** at **99.9% system availability**.
+
+The backend had to support real-time features, background workflows, and tenant onboarding without becoming fragile as usage grew.
 
 ## Architecture at a Glance
-- **Service mix:** Django (orchestration, admin), FastAPI (latency-sensitive APIs), background workers (Celery).
-- **Messaging:** **Kafka** for durable, high-throughput event streams; **Redis** for hot-path caching.
-- **Transport:** **WebSockets** for sub-150ms bidirectional messaging.
-- **Data:** PostgreSQL for relational core; Elasticsearch for search and analytics.
-- **Packaging/Deploy:** Dockerized microservices; on-prem + cloud hybrid.
-- **Observability:** Prometheus metrics, structured logs, alerting on SLOs.
+- **Services:** Dockerized Django/DRF services, with FastAPI where a lightweight service API was a better fit (for example, SaaS onboarding workflows).
+- **Async work:** **Celery** with **Redis** as the broker, **Celery Beat** for scheduling, and **Flower** for monitoring.
+- **Real-time delivery:** a third-party, HTTP-based hosted push service, rather than WebSockets run in-house.
+- **Data:** PostgreSQL as the main database, plus MySQL for a legacy email schema.
+- **Access model:** JWT-based multi-tenant auth across **Apps → Channels → Workgroups → Users**.
 
 ## Key Decisions (and Why)
-1) **Kafka over Redis Pub/Sub** for chat payloads where ordering/durability mattered. Redis remained for cache and low-latency fan-out.
-2) **WebSockets for live chat** rather than polling/long-polling to keep P99 latency tight and infra costs down.
-3) **Microservice separation by business domain** (conversation, user, billing, analytics) to avoid lock-step deployments.
-4) **Docker everywhere** for identical on-prem and cloud builds; reduced “works on my machine” to zero.
-5) **SLO-first alerts** (error rate, P99 latency, consumer lag) instead of raw CPU graphs—kept focus on user impact.
+1) **A hosted push service instead of WebSockets.** Real-time delivery is important, but running and scaling long-lived socket connections is a job in itself. Delegating it kept the backend simple and let us focus on the product logic.
+2) **Celery for anything that doesn’t belong on the request path.** Background jobs and scheduled tasks run in workers, so API responses stay quick, and Flower gives visibility into what the workers are doing.
+3) **FastAPI for small, focused services.** Django/DRF handled the main platform; FastAPI covered lightweight service APIs such as onboarding workflows.
+4) **A clear tenant hierarchy in the auth layer.** Encoding Apps → Channels → Workgroups → Users in JWT-based auth made permissions predictable across tenants.
+5) **Docker for the services**, so environments stay consistent from development to deployment.
 
-## Performance Wins
-- **Latency:** API P99 down to ~150ms after isolating FastAPI for interactive paths.
-- **Throughput:** Sustained **10K+ concurrent users** with Kafka backpressure instead of request throttling.
-- **Uptime:** Held **99.9% availability** by circuit-breaking degraded downstreams.
-- **Cost:** Right-sized containers + autoscale policies trimmed idle headroom without risking bursts.
-
-## Operational Playbook
-- **Traffic shaping:** Topic-level QoS; slow consumers isolated from critical streams.
-- **Schema discipline:** Avro + schema registry to prevent producer/consumer drift.
-- **Blue/green for chat gateways:** Zero-downtime deploys for the WebSocket edge.
-- **Chaos drills:** Induced consumer lag and broker loss to validate recovery steps.
+## Results
+- **Concurrency:** serving 3,000+ concurrent users daily.
+- **Availability:** 99.9% system availability.
+- **Automation:** FastAPI-based onboarding workflows for new SaaS tenants.
+- **Real-time:** reliable delivery through the hosted push service.
 
 ## Lessons Learned
-- Durable messaging pays off the first time a downstream stalls.
-- WebSockets are great, but only if you budget for connection churn and heartbeats.
-- Multi-tenant features belong in the onboarding pipeline—automate env, topics, creds.
-- Observability isn’t a nice-to-have; it’s the only way to ship fast under load.
+- Don’t build infrastructure you can rent when it isn’t your differentiator; the push service saved real operational effort.
+- Moving slow work into queues is the cheapest way to keep APIs responsive under load.
+- Monitoring for background workers (Flower, in our case) matters as much as monitoring for the API.
+- Model multi-tenancy in the auth layer early; retrofitting it is much harder.
 
 ## Tech Stack Snapshot
-`Django · FastAPI · Kafka · WebSockets · PostgreSQL · Redis · Docker · Prometheus`
+`Django · DRF · FastAPI · Celery · Redis · PostgreSQL · MySQL · Docker · JWT`
 
-## If You’re Building Similar
-- Start with your SLOs, then pick transport/messaging.
-- Keep user-facing paths isolated from batch/analytics.
-- Automate tenant provisioning from day one to avoid ops bottlenecks.
-
-Thanks for reading—happy to dive deeper into any section. Reach out if you’re wrestling with real-time chat at scale. 🚀
+Thanks for reading. If you’re working on a multi-tenant real-time platform, I’m happy to compare notes.
