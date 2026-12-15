@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 export const SECTION_IDS = [
   'hero', 'highlights', 'experience', 'projects', 'skills', 'about', 'testimonials',
-  'education', 'certifications', 'github', 'blogs', 'playground', 'services', 'contact',
+  'education', 'github', 'blogs', 'contact',
 ]
 
 // The id of the section crossing the upper-middle of the screen.

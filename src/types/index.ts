@@ -178,30 +178,6 @@ export interface ProjectsData {
   categories: ProjectCategory[];
 }
 
-export interface Service {
-  id: string;
-  icon: string;
-  title: string;
-  forWho: string;
-  summary: string;
-  includes: string[];
-  tech: string[];
-}
-
-export interface ProcessStep {
-  step: string;
-  title: string;
-  description: string;
-}
-
-export interface ServicesData {
-  headline: string;
-  intro: string;
-  services: Service[];
-  process: ProcessStep[];
-  engagements: string[];
-}
-
 export interface Testimonial {
   id: string;
   quote: string;

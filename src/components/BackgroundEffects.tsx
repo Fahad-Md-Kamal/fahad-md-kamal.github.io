@@ -16,14 +16,11 @@ const SCENE_FOR_SECTION: Record<string, SceneName> = {
   about: 'network',
   skills: 'glyphs',
   projects: 'network',
-  services: 'network',
   testimonials: 'embers',
   experience: 'embers',
   education: 'embers',
-  certifications: 'embers',
   github: 'network',
   blogs: 'embers',
-  playground: 'binary',
   contact: 'fireworks',
 }
 

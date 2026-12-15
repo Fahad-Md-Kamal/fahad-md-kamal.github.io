@@ -26,6 +26,19 @@ export default function Contact({ profile }: ContactProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [statusMessage, setStatusMessage] = useState('')
+  const [copied, setCopied] = useState(false)
+  const email = profile.contact?.email || profile.email
+  const resumeLink = profile.resumeUrl || profile.resumeFallbackUrl || '#'
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${email}`
+    }
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -105,8 +118,34 @@ export default function Contact({ profile }: ContactProps) {
             </div>
             <RevealText as="h2" text="Contact" className="section-title mb-4" />
             <p className="text-lg text-text-secondary max-w-3xl leading-relaxed">
-              Open to full-stack engineering roles, contract work, and technical conversations.
+              Open to full-time full-stack engineering roles, remote-friendly. The quickest way to reach me is email, and I reply within 24 hours.
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary/80 px-5 py-3 text-sm font-semibold text-white shadow-glow transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <IconMail className="h-4 w-4" />
+                Email me
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-live="polite"
+                className="inline-flex items-center gap-2 rounded-xl border border-border/70 px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:border-primary/50 hover:text-primary"
+              >
+                {copied ? <IconCheckCircle className="h-4 w-4 text-green-400" /> : null}
+                {copied ? 'Copied' : 'Copy email address'}
+              </button>
+              <a
+                href={resumeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-border/70 px-5 py-3 text-sm font-medium text-text-primary transition-colors hover:border-primary/50 hover:text-primary"
+              >
+                Download resume
+              </a>
+            </div>
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -176,7 +215,7 @@ export default function Contact({ profile }: ContactProps) {
                     </div>
                     <div className="rounded-xl border border-border/60 bg-background/40 p-3">
                       <Badge variant="secondary" className="text-sm font-semibold bg-green-500/15 text-green-400 border-green-500/25">Available</Badge>
-                      <div className="text-xs text-text-secondary mt-1">New Projects</div>
+                      <div className="text-xs text-text-secondary mt-1">Full-time roles</div>
                     </div>
                   </div>
                 </CardContent>
@@ -238,13 +277,13 @@ export default function Contact({ profile }: ContactProps) {
                       value={formData.subject}
                       onChange={handleInputChange}
                       className="font-mono"
-                      placeholder="Project discussion / Technical consultation"
+                      placeholder="Role or opportunity"
                     />
                   </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="message" className="text-sm font-mono text-text-secondary">
-                      Technical Requirements *
+                      Message *
                     </Label>
                     <Textarea
                       id="message"
@@ -254,7 +293,7 @@ export default function Contact({ profile }: ContactProps) {
                       value={formData.message}
                       onChange={handleInputChange}
                       className="font-mono resize-none"
-                      placeholder="Describe your system architecture needs, scale requirements, tech stack preferences, timeline, and any specific challenges..."
+                      placeholder="Tell me about the role, the team and the stack, and how I can help."
                     />
                   </div>
 

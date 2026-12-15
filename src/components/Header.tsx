@@ -3,15 +3,14 @@ import type { Profile } from '../types'
 import { Button } from '@/components/ui/button'
 import { createPortal } from 'react-dom'
 import { useActiveSection } from '@/hooks/useActiveSection'
-import { IconMenu, IconClose, IconChevronDown, IconHome, IconFolder, IconBriefcase, IconTerminal, IconGrid } from './icons'
+import { IconMenu, IconClose, IconChevronDown, IconHome, IconFolder, IconBriefcase, IconMail, IconGrid } from './icons'
 
 interface HeaderProps {
   profile: Profile
-  hasCertifications?: boolean
   hasTestimonials?: boolean
 }
 
-export default function Header({ profile, hasCertifications = true, hasTestimonials = false }: HeaderProps) {
+export default function Header({ profile, hasTestimonials = false }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const [isMoreOpen, setIsMoreOpen] = useState(false)
@@ -61,16 +60,14 @@ export default function Header({ profile, hasCertifications = true, hasTestimoni
     { label: 'About', href: '#about' },
     ...(hasTestimonials ? [{ label: 'Reviews', href: '#testimonials' }] : []),
     { label: 'Education', href: '#education' },
-    ...(hasCertifications ? [{ label: 'Certifications', href: '#certifications' }] : []),
     { label: 'Blog', href: '#blogs' },
-    { label: 'Playground', href: '#playground' },
-    { label: 'Freelance', href: '#services' },
+    { label: 'Contact', href: '#contact' },
   ]
 
   // The desktop bar shows only the main sections; the rest live under "More".
-  const topIds = ['highlights', 'experience', 'projects', 'skills', 'playground']
+  const topIds = ['highlights', 'experience', 'projects', 'skills']
   const topLinks = navLinks.filter(l => topIds.includes(l.href.slice(1)))
-  const moreLinks = navLinks.filter(l => !topIds.includes(l.href.slice(1)))
+  const moreLinks = navLinks.filter(l => !topIds.includes(l.href.slice(1)) && l.href !== '#contact')
   const moreActive = moreLinks.some(l => l.href.slice(1) === activeSection)
 
   const resumeLink = profile.resumeUrl || profile.resumeFallbackUrl || '#'
@@ -85,12 +82,12 @@ export default function Header({ profile, hasCertifications = true, hasTestimoni
     }
   }
 
-  const primarySections = ['hero', 'projects', 'experience', 'playground']
+  const primarySections = ['hero', 'projects', 'experience', 'contact']
   const tabs = [
     { label: 'Home', Icon: IconHome, active: activeSection === 'hero', onClick: () => scrollToSection('hero') },
     { label: 'Projects', Icon: IconFolder, active: activeSection === 'projects', onClick: () => scrollToSection('projects') },
     { label: 'Experience', Icon: IconBriefcase, active: activeSection === 'experience', onClick: () => scrollToSection('experience') },
-    { label: 'Playground', Icon: IconTerminal, active: activeSection === 'playground', onClick: () => scrollToSection('playground') },
+    { label: 'Contact', Icon: IconMail, active: activeSection === 'contact', onClick: () => scrollToSection('contact') },
     { label: 'More', Icon: IconGrid, active: isMoreOpen || !primarySections.includes(activeSection), onClick: () => setIsMoreOpen(true) },
   ]
 
@@ -179,26 +176,23 @@ export default function Header({ profile, hasCertifications = true, hasTestimoni
                       </button>
                     )
                   })}
-                  <div className="my-1.5 h-px bg-border/70" />
-                  <a
-                    href={resumeLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    role="menuitem"
-                    onClick={() => setIsDropdownOpen(false)}
-                    className="block rounded-xl px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-text-primary/[0.06] hover:text-text-primary"
-                  >
-                    Resume
-                  </a>
                 </div>
               )}
             </div>
 
+            <a
+              href={resumeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 inline-flex items-center whitespace-nowrap rounded-xl border border-border/70 px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              Resume
+            </a>
             <button
               onClick={() => scrollToSection('contact')}
               className="ml-2 inline-flex items-center whitespace-nowrap rounded-xl bg-gradient-to-r from-primary to-primary/80 text-white text-sm font-medium px-4 py-2 shadow-glow hover:-translate-y-0.5 transition-all duration-200"
             >
-              Start a project
+              Get in touch
             </button>
           </div>
 
@@ -242,7 +236,7 @@ export default function Header({ profile, hasCertifications = true, hasTestimoni
               onClick={() => scrollToSection('contact')}
               className="block w-full text-center rounded-xl bg-gradient-to-r from-primary to-primary/80 text-white text-sm font-medium px-4 py-2.5 mt-2"
             >
-              Start a project
+              Get in touch
             </button>
           </div>
         )}
@@ -333,7 +327,7 @@ export default function Header({ profile, hasCertifications = true, hasTestimoni
                   onClick={() => scrollToSection('contact')}
                   className="block w-full text-center rounded-xl bg-gradient-to-r from-primary to-primary/80 text-white text-sm font-medium px-4 py-3 mt-2"
                 >
-                  Start a project
+                  Get in touch
                 </button>
               </div>
             </div>
