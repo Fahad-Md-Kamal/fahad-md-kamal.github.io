@@ -42,7 +42,7 @@ export default function About({ profile, projectCount }: AboutProps) {
             </div>
             <RevealText as="h2" text="The engineer behind the systems" className="section-title mb-4" />
             <p className="text-lg text-text-secondary max-w-3xl leading-relaxed">
-              Backend engineer building multi-tenant SaaS, healthcare, and data platforms in Python and Go, with production AI/LLM integration.
+              Full-stack engineer building multi-tenant SaaS, healthcare, and data platforms in Python, Go and Rust, with production AI/LLM integration and AWS deployment.
             </p>
           </Reveal>
 

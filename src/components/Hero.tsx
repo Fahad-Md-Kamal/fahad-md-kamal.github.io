@@ -46,7 +46,7 @@ export default function Hero({ profile }: HeroProps) {
 
             <p className="font-mono text-sm text-aqua mb-3 animate-fade-in">Hi, I'm {profile.name}.</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.08] tracking-tight mb-5 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Backend engineer who ships <span className="gradient-text">secure, scalable systems</span> and production AI.
+              Full-stack engineer who designs, builds and ships <span className="gradient-text">secure, scalable systems</span>, from architecture to deployment.
             </h1>
             {profile.slogan && (
               <p className="text-lg sm:text-xl font-display font-medium text-text-primary/90 mb-3 animate-fade-in" style={{ animationDelay: '0.15s' }}>
@@ -54,8 +54,27 @@ export default function Hero({ profile }: HeroProps) {
               </p>
             )}
             <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-xl mx-auto md:mx-0 mb-7 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              Python and Go across healthcare, SaaS and data platforms. I design the APIs, pipelines and LLM features that stay up under real load.
+              Python, Go and Rust backends, React frontends and the AWS infrastructure that runs them, across healthcare, SaaS and data platforms.
             </p>
+
+            <ul className="mb-7 flex flex-wrap justify-center gap-2 md:justify-start animate-fade-in" style={{ animationDelay: '0.25s' }} aria-label="What I do">
+              {[
+                { label: 'Backend', color: '--primary' },
+                { label: 'Frontend', color: '--lime' },
+                { label: 'Architecture', color: '--secondary' },
+                { label: 'DevOps', color: '--aqua' },
+                { label: 'Team lead', color: '--pink' },
+              ].map(({ label, color }) => (
+                <li
+                  key={label}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs text-text-primary"
+                  style={{ borderColor: `hsl(var(${color}) / 0.45)`, backgroundColor: `hsl(var(${color}) / 0.1)` }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: `hsl(var(${color}))` }} />
+                  {label}
+                </li>
+              ))}
+            </ul>
 
             <div className="flex flex-wrap gap-3 justify-center md:justify-start mb-6 animate-slide-up" style={{ animationDelay: '0.3s' }}>
               <Button

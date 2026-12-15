@@ -78,7 +78,7 @@ export default function Footer({ profile }: FooterProps) {
                 </span>
               </button>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-secondary">
-                Software engineer specializing in Python and Go backends and AI-driven solutions.
+                Full-stack software engineer: backend and cloud depth, React frontends, and AI-driven solutions.
               </p>
               <span
                 className={`mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${availability.tone}`}
