@@ -9,7 +9,7 @@
 
 # 🛠️ What I'm Doing?
 
-- 🏢 Working at **[BJIT Group](https://bjitgroup.com/)** as a **Senior Software Engineer**.
+- 🏢 Working at **[BJIT Group](https://bjitgroup.com/)** as a **Full-Stack Software Engineer**.
 - 👨‍💻 Writing `Python`, `SQL`, `JavaScript/TypeScript`, and `YAML`.
 - 🌍 Mostly active on <a href="https://www.linkedin.com/in/fahadmdkamal"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" height=25></a>
 - 📚 Currently deepening: **Geospatial systems (PostGIS)**, **Async data pipelines (AWS Lambda/SQS/Athena)**, **Clean Code**, **Test-Driven Development (TDD)**, **Domain-Driven Design (DDD)**, and **SOLID Principles**.
