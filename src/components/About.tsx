@@ -119,7 +119,7 @@ export default function About({ profile, projectCount }: AboutProps) {
                           </div>
                           <div>
                             <span className="text-text-secondary">Messaging:</span>
-                            <div className="font-mono text-text-primary">Redis, Kafka, Event-Driven</div>
+                            <div className="font-mono text-text-primary">AWS SQS, Redis, Celery</div>
                           </div>
                           <div>
                             <span className="text-text-secondary">AI/LLM:</span>
