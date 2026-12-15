@@ -110,6 +110,121 @@
       ]
     },
     {
+      "id": "10",
+      "type": "PERSONAL",
+      "title": "Mikdad — Custom Clothing Design Platform",
+      "shortDescription": "A guided design studio with a live 2D and 3D preview and prices the server can verify, built on a Rust backend and shared WebAssembly rules",
+      "description": "A platform where people design their own clothing: pick a product, customize each part, see a live 2D and 3D preview and price, and order single pieces or team sets. The studio is Next.js, React and TypeScript with a Three.js garment view, backed by an axum and sqlx API in Rust on PostgreSQL. The pricing and design rules live in one Rust crate that also compiles to WebAssembly, so the browser and the server always agree.",
+      "image": "images/projects/mikdad-platform.webp",
+      "category": "Full-Stack Platforms",
+      "featured": true,
+      "status": "In Progress",
+      "startDate": "2026-11",
+      "endDate": null,
+      "technologies": [
+        {
+          "name": "Rust",
+          "color": "#ce422b"
+        },
+        {
+          "name": "axum",
+          "color": "#dea584"
+        },
+        {
+          "name": "sqlx",
+          "color": "#dea584"
+        },
+        {
+          "name": "WebAssembly",
+          "color": "#654ff0"
+        },
+        {
+          "name": "Next.js",
+          "color": "#e5e5e5"
+        },
+        {
+          "name": "React",
+          "color": "#61dafb"
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178c6"
+        },
+        {
+          "name": "Three.js",
+          "color": "#d0d0d0"
+        },
+        {
+          "name": "PostgreSQL",
+          "color": "#336791"
+        },
+        {
+          "name": "Docker",
+          "color": "#2496ed"
+        },
+        {
+          "name": "Caddy",
+          "color": "#1f88c0"
+        },
+        {
+          "name": "Blender",
+          "color": "#e87d0d"
+        }
+      ],
+      "architecture": {
+        "pattern": "Rust API and Next.js web app sharing one rules crate compiled to WebAssembly",
+        "scale": "Three environments (local, staging, production) from one set of container images",
+        "infrastructure": "Docker Compose, Caddy with automatic HTTPS, PostgreSQL 17, S3-compatible object storage"
+      },
+      "impact": {
+        "pricing": "The server re-prices every order from the saved design with the same Rust rules the browser runs as WebAssembly, so the two can never disagree",
+        "security": "Rate-limited phone-code and email sign-in, signed HttpOnly sessions, same-origin checks, per-user scoping of designs and uploads, and startup checks that refuse unsafe production settings",
+        "preview": "A live 2D drawing plus a 3D garment preview on selectable bodies, with the art mapped onto sleeves and collars",
+        "delivery": "One multi-stage Dockerfile and small compose overrides for every environment, with configuration validated at startup"
+      },
+      "context": "Customizing clothing online usually means either a free-form design tool that is easy to get wrong, or a form with no preview. This project explores a guided customizer instead: a few clear steps, sensible defaults, a live preview and a price that is always correct, within the options the shop owner makes available.",
+      "design_decisions": [
+        "Wrote the pricing and design rules once in Rust and compiled them to WebAssembly, so the website and the API cannot drift apart",
+        "Modelled products, parts, fabrics and fees as data rather than code, so a new product type does not need new code",
+        "Stored money as integer minor units to avoid rounding errors",
+        "Moved the backend from Node to Rust in small steps, checking each one against fixtures recorded from the old code and by running both APIs side by side",
+        "Saved every design as an immutable version on the server, with automatic local saves so nothing is lost on reload",
+        "Built the 3D garments with Blender scripts that sew flat pattern pieces onto bodies, so the texture map matches the flat 2D design"
+      ],
+      "links": {
+        "live": null,
+        "github": null,
+        "demo": null
+      },
+      "role": "Builder · backend, web studio and 3D pipeline",
+      "headlineMetrics": [
+        {
+          "value": "1",
+          "label": "rules crate shared by browser and server"
+        },
+        {
+          "value": "2D + 3D",
+          "label": "live garment preview"
+        },
+        {
+          "value": "3",
+          "label": "environments from one image set"
+        }
+      ],
+      "flow": [
+        "Customer designs in the studio",
+        "Rules run in the browser as WebAssembly",
+        "Design saved as an immutable version",
+        "API re-prices from the saved design",
+        "Print-ready art files"
+      ],
+      "lessons": [
+        "Put the rules in one place. When the browser and the server run the same code, price disagreements stop being a category of bug.",
+        "Treat products as data from the start. It is much cheaper than rewriting code when the second product type arrives.",
+        "Migrate in small, checkable steps. Recording the old code's answers first and comparing both APIs side by side made moving the backend to Rust far less risky than a rewrite."
+      ]
+    },
+    {
       "id": "6",
       "type": "PERSONAL",
       "title": "Ledgerly — SaaS Accounting & Finance Platform",
@@ -725,6 +840,105 @@
         "Move heavy work off the request path. An S3 → SQS → Lambda pipeline kept uploads and conversion separate from the API.",
         "Security reviews pay off. Catching a query-builder injection risk early is much cheaper than finding it in production."
       ]
+    },
+    {
+      "id": "11",
+      "type": "PERSONAL",
+      "title": "Ledgerly Expense — Offline-First Personal Finance App",
+      "shortDescription": "A Flutter app for tracking money on my own phone: accounts, budgets, debts and goals, with no account, no backend and optional encrypted backup",
+      "description": "A personal finance app for Android that I built for my own daily use, separate from the Ledgerly SaaS platform. It tracks expenses and income across cash, bank, investment, credit card and loan accounts, with budgets, recurring items, debts, savings goals, events and vehicle fuel logs. The local SQLite database is the permanent source of truth, so everything works offline. The only network feature is an opt-in, encrypted backup to the user's own Google Drive.",
+      "image": "images/projects/ledgerly-expense.webp",
+      "category": "Mobile Apps",
+      "featured": false,
+      "status": "In Progress",
+      "startDate": "2026-11",
+      "endDate": null,
+      "technologies": [
+        {
+          "name": "Flutter",
+          "color": "#54c5f8"
+        },
+        {
+          "name": "Dart",
+          "color": "#0175c2"
+        },
+        {
+          "name": "Riverpod",
+          "color": "#6e9cff"
+        },
+        {
+          "name": "drift",
+          "color": "#5a8dc8"
+        },
+        {
+          "name": "SQLite",
+          "color": "#4b94c4"
+        },
+        {
+          "name": "Material 3",
+          "color": "#c25cff"
+        },
+        {
+          "name": "Google Drive API",
+          "color": "#ffc533"
+        },
+        {
+          "name": "Kotlin",
+          "color": "#a97bff"
+        }
+      ],
+      "architecture": {
+        "pattern": "MVVM with a repository layer, feature-first folders and Riverpod state",
+        "scale": "Single-user, offline-first Android app of about 25,000 lines of hand-written Dart",
+        "infrastructure": "Local SQLite through drift, Android Keystore for secrets, and an opt-in Google Drive backup limited to the app's own data folder"
+      },
+      "impact": {
+        "privacy": "No account, no backend and no analytics. Data stays on the phone unless the user exports it or backs it up to their own Drive",
+        "security": "Fingerprint and PIN app lock, secrets kept in the Android Keystore, and backups encrypted with AES-256-GCM using a PBKDF2-derived key",
+        "reliability": "Idempotent schema migrations that are safe to re-run, after a half-finished upgrade once left a phone crash-looping",
+        "experience": "Light and dark themes, English and Bengali, scheduled reminders and a home-screen widget"
+      },
+      "context": "Most expense trackers want an account, a server and a subscription. I wanted one that works on a plane, keeps my financial data on my own phone, and covers the whole picture: cards and loans, budgets, money lent and borrowed, savings goals and even fuel mileage.",
+      "design_decisions": [
+        "Made the local database the permanent source of truth, so no feature needs the network except the opt-in backup",
+        "Kept views away from repositories and ViewModels free of widget imports, so the logic is testable without a UI",
+        "Used each entry's permanent unique ID as a dedupe key, so any future sync target stays safe to add",
+        "Never convert between currencies: each entry keeps its own currency and the totals only add up the default one",
+        "Signed in to Google through the user's own account and never embedded any service credential in the app",
+        "Showed friendly messages only, never raw errors, codes or setup steps"
+      ],
+      "links": {
+        "live": null,
+        "github": null,
+        "demo": null
+      },
+      "role": "Solo builder · app, data layer and backups",
+      "headlineMetrics": [
+        {
+          "value": "Offline-first",
+          "label": "no account, backend or analytics"
+        },
+        {
+          "value": "AES-256-GCM",
+          "label": "encrypted Drive backups"
+        },
+        {
+          "value": "2",
+          "label": "languages: English and Bengali"
+        }
+      ],
+      "flow": [
+        "Add a transaction on the phone",
+        "Saved to local SQLite through drift",
+        "Streams update every screen",
+        "Backup encrypted with AES-256-GCM",
+        "Stored in your own Google Drive"
+      ],
+      "lessons": [
+        "Make migrations idempotent. A half-finished upgrade can leave a phone in a crash loop, so each step must be safe to run again.",
+        "An offline-first design simplifies everything else. With the database as the source of truth, sync and backup become optional extras.",
+        "Keep logic out of widgets. ViewModels that never import UI code are quick to test and easy to change."
+      ]
     }
   ],
   "aiProjects": [
@@ -817,7 +1031,7 @@
   "categories": [
     {
       "name": "All",
-      "count": 9
+      "count": 11
     },
     {
       "name": "Backend Systems",
@@ -833,6 +1047,14 @@
     },
     {
       "name": "SaaS Platforms",
+      "count": 1
+    },
+    {
+      "name": "Full-Stack Platforms",
+      "count": 1
+    },
+    {
+      "name": "Mobile Apps",
       "count": 1
     }
   ]
