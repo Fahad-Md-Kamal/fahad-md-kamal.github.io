@@ -53,6 +53,11 @@ export default function Hero({ profile }: HeroProps) {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.08] tracking-tight mb-5 animate-fade-in" style={{ animationDelay: '0.1s' }}>
               Senior backend engineer who ships <span className="gradient-text">secure, scalable systems</span> and production AI.
             </h1>
+            {profile.slogan && (
+              <p className="text-lg sm:text-xl font-display font-medium text-text-primary/90 mb-3 animate-fade-in" style={{ animationDelay: '0.15s' }}>
+                “{profile.slogan}”
+              </p>
+            )}
             <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-xl mx-auto md:mx-0 mb-7 animate-fade-in" style={{ animationDelay: '0.2s' }}>
               Python and Go across healthcare, SaaS and data platforms. I design the APIs, pipelines and LLM features that stay up under real load.
             </p>

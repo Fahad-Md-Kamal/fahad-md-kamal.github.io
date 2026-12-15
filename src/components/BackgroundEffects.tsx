@@ -11,9 +11,9 @@ import { FIREWORK_BANG_AT, claimAmbientSlot, hasFireworkSample, playBang, playFi
 type SceneName = 'stars' | 'glyphs' | 'network' | 'embers' | 'binary' | 'fireworks'
 
 const SCENE_FOR_SECTION: Record<string, SceneName> = {
-  hero: 'stars',
-  highlights: 'stars',
-  about: 'glyphs',
+  hero: 'network',
+  highlights: 'network',
+  about: 'network',
   skills: 'glyphs',
   projects: 'network',
   services: 'network',
@@ -89,6 +89,7 @@ function createEngine(canvas: HTMLCanvasElement) {
   let raf = 0
   let last = 0
   let rocketTimer = 1.2
+  const pointer = { x: 0, y: 0, active: false }
   let shootTimer = 1
 
   const mobile = () => w < 640
@@ -118,7 +119,7 @@ function createEngine(canvas: HTMLCanvasElement) {
   }
 
   const spawnNode = () =>
-    make('node', { x: rand(0, w), y: rand(0, h), vx: rand(-14, 14), vy: rand(-14, 14), size: rand(1.3, 2.4), color: Math.random() < 0.7 ? 'primary' : 'secondary' })
+    make('node', { x: rand(0, w), y: rand(0, h), vx: rand(-16, 16), vy: rand(-16, 16), size: rand(1.4, 2.8), color: Math.random() < 0.65 ? 'primary' : Math.random() < 0.6 ? 'secondary' : 'star' })
 
   const spawnEmber = (scatter: boolean) => {
     const vy = -rand(16, 44)
@@ -150,7 +151,7 @@ function createEngine(canvas: HTMLCanvasElement) {
         add(Math.round(clamp(area / 45000, 8, 26) * d), () => spawnGlyph(scatter))
         break
       case 'network':
-        add(Math.round(clamp(area / 22000, 18, 55) * d), spawnNode)
+        add(Math.round(clamp(area / 15000, 28, 85) * d), spawnNode)
         break
       case 'embers':
         add(Math.round(clamp(area / 30000, 10, 36) * d), () => spawnEmber(scatter))
@@ -227,12 +228,23 @@ function createEngine(canvas: HTMLCanvasElement) {
           p.x += (p.vx + (p.kind === 'ember' ? Math.sin(p.age * 1.4 + p.phase) * 12 : 0)) * dt
           p.y += p.vy * dt
           break
-        case 'node':
+        case 'node': {
           p.x += p.vx * dt
           p.y += p.vy * dt
+          if (pointer.active) {
+            const dx = p.x - pointer.x
+            const dy = p.y - pointer.y
+            const d = Math.hypot(dx, dy)
+            if (d < 110 && d > 0.1) {
+              const push = (1 - d / 110) * 90 * dt
+              p.x += (dx / d) * push
+              p.y += (dy / d) * push
+            }
+          }
           if (p.x < 0 || p.x > w) p.vx *= -1
           if (p.y < 0 || p.y > h) p.vy *= -1
           break
+        }
         case 'bin':
           p.y += p.vy * dt
           if (Math.floor(p.age / p.speed) !== Math.floor((p.age - dt) / p.speed)) p.ch = Math.random() < 0.5 ? '0' : '1'
@@ -291,7 +303,7 @@ function createEngine(canvas: HTMLCanvasElement) {
         rocketTimer = rand(0.8, 1.7)
       }
     }
-    if (scene === 'stars') {
+    if (scene === 'stars' || scene === 'network') {
       shootTimer -= dt
       if (shootTimer <= 0) {
         const count = Math.random() < 0.3 ? 2 : 1
@@ -300,7 +312,7 @@ function createEngine(canvas: HTMLCanvasElement) {
           const y = rand(0, h * 0.4)
           particles.push(make('shoot', { x, y, px: x, py: y, vx: rand(420, 760), vy: rand(160, 320), life: rand(0.55, 0.95), color: 'star', size: 1.6 }))
         }
-        shootTimer = rand(1.1, 3)
+        shootTimer = scene === 'network' ? rand(3.5, 8) : rand(1.1, 3)
       }
     }
   }
@@ -358,12 +370,18 @@ function createEngine(canvas: HTMLCanvasElement) {
           ctx.fill()
           break
         }
-        case 'node':
-          ctx.fillStyle = fill(p.color, a * 0.55)
+        case 'node': {
+          const pulse = 0.75 + 0.25 * Math.sin(p.phase + p.age * 1.6)
+          ctx.fillStyle = fill(p.color, a * 0.1 * pulse)
+          ctx.beginPath()
+          ctx.arc(p.x, p.y, p.size * 3.4, 0, 6.2832)
+          ctx.fill()
+          ctx.fillStyle = fill(p.color, a * 0.75)
           ctx.beginPath()
           ctx.arc(p.x, p.y, p.size, 0, 6.2832)
           ctx.fill()
           break
+        }
         case 'bin': {
           ctx.font = `${p.size}px "JetBrains Mono", monospace`
           for (let i = 0; i < 5; i++) {
@@ -434,10 +452,32 @@ function createEngine(canvas: HTMLCanvasElement) {
           const d = Math.hypot(dx, dy)
           if (d > reach) continue
           const a = Math.min(alphaOf(nodes[i]), alphaOf(nodes[j]))
-          ctx.strokeStyle = fill('primary', (1 - d / reach) * 0.3 * a)
+          ctx.strokeStyle = fill('primary', (1 - d / reach) * 0.35 * a)
           ctx.beginPath()
           ctx.moveTo(nodes[i].x, nodes[i].y)
           ctx.lineTo(nodes[j].x, nodes[j].y)
+          ctx.stroke()
+        }
+      }
+
+      // The cursor joins the web: a soft glow, with brighter links to the nodes around it.
+      if (pointer.active) {
+        const pr = mobile() ? 130 : 180
+        const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, pr)
+        glow.addColorStop(0, fill('primary', 0.12 * intensity))
+        glow.addColorStop(1, fill('primary', 0))
+        ctx.fillStyle = glow
+        ctx.beginPath()
+        ctx.arc(pointer.x, pointer.y, pr, 0, 6.2832)
+        ctx.fill()
+        ctx.lineWidth = 1
+        for (const n of nodes) {
+          const d = Math.hypot(n.x - pointer.x, n.y - pointer.y)
+          if (d > pr) continue
+          ctx.strokeStyle = fill('secondary', (1 - d / pr) * 0.6 * alphaOf(n))
+          ctx.beginPath()
+          ctx.moveTo(pointer.x, pointer.y)
+          ctx.lineTo(n.x, n.y)
           ctx.stroke()
         }
       }
@@ -502,15 +542,30 @@ function createEngine(canvas: HTMLCanvasElement) {
     burst(e.clientX, e.clientY, 1.2)
   }
 
+  const onMove = (e: PointerEvent) => {
+    pointer.x = e.clientX
+    pointer.y = e.clientY
+    pointer.active = true
+  }
+  const onLeave = () => { pointer.active = false }
+
   return {
     start() {
       resize()
       window.addEventListener('click', onClick)
+      window.addEventListener('pointermove', onMove, { passive: true })
+      window.addEventListener('pointerup', onLeave)
+      window.addEventListener('pointercancel', onLeave)
+      document.documentElement.addEventListener('pointerleave', onLeave)
       run()
     },
     stop() {
       cancelAnimationFrame(raf)
       window.removeEventListener('click', onClick)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onLeave)
+      window.removeEventListener('pointercancel', onLeave)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
     },
     resize,
     setScene,

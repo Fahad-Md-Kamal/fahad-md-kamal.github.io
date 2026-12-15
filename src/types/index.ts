@@ -1,6 +1,7 @@
 export interface Profile {
   name: string;
   role: string;
+  slogan?: string;
   tagline: string;
   summary: string;
   technicalSummary?: string;
