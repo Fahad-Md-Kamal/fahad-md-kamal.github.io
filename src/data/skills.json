@@ -6,6 +6,7 @@
       "skills": [
         { "name": "Python", "level": 95, "years": 6 },
         { "name": "Go", "level": 75, "years": 1 },
+        { "name": "Rust", "level": 70, "years": 1 },
         { "name": "REST API Design", "level": 90, "years": 6 },
         { "name": "gRPC", "level": 70, "years": 1 },
         { "name": "TypeScript", "level": 65, "years": 3 },

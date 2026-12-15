@@ -12,6 +12,7 @@
       "website": "https://bjitgroup.com",
       "description": "Engineering scalable DRF and FastAPI microservices across concurrent client engagements, from Elasticsearch-backed APIs to GenAI and geospatial data platforms.",
       "highlights": [
+        "Currently in a DevOps role: maintaining and extending existing Terraform-managed AWS infrastructure",
         "Engineered scalable DRF and FastAPI microservices across concurrent client engagements",
         "Improved API response times by ~30% through Elasticsearch-backed query optimization and performance tuning",
         "Built production LangChain and Azure OpenAI RAG workflow cutting manual report generation by 60%",
