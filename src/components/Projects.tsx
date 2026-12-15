@@ -207,8 +207,9 @@ export default function Projects({ projects }: ProjectsProps) {
                     <RevealText as={CardTitle as any} text="TRADE-OFFS" className="text-xs font-mono text-secondary" />
                   </CardHeader>
                   <CardContent className="text-sm text-text-secondary leading-relaxed">
-                    Redis Pub/Sub vs Kafka: Chosen Redis for sub-100ms latency requirements in threat processing,
-                    accepting trade-off in total ordering guarantees for real-time performance.
+                    Chose a classical OpenCV Haar-cascade over a heavier trained model for larvae triage in B-DOPS:
+                    fast and explainable, as a triage aid rather than a final diagnosis. Real-time delivery in the
+                    omnichannel platform used a hosted HTTP push service instead of running WebSockets in-house.
                   </CardContent>
                 </Reveal>
 
@@ -217,18 +218,18 @@ export default function Projects({ projects }: ProjectsProps) {
                     <RevealText as={CardTitle as any} text="SCALE PATTERNS" className="text-xs font-mono text-secondary" />
                   </CardHeader>
                   <CardContent className="text-sm text-text-secondary leading-relaxed">
-                    Event-driven architecture with circuit breakers enables 10K+ req/sec while maintaining
-                    system stability during downstream service degradation.
+                    Heavy work is moved off the request path: a queue-driven S3 → SQS → Lambda pipeline converts
+                    uploads to geoparquet for Athena, and Celery workers handle async jobs, so APIs stay responsive.
                   </CardContent>
                 </Reveal>
 
                 <Reveal as={Card as any} delay={160} className="bg-background border-border/60">
                   <CardHeader className="pb-3">
-                    <RevealText as={CardTitle as any} text="LESSONS LEARNED" className="text-xs font-mono text-secondary" />
+                    <RevealText as={CardTitle as any} text="SECURITY" className="text-xs font-mono text-secondary" />
                   </CardHeader>
                   <CardContent className="text-sm text-text-secondary leading-relaxed">
-                    Serverless cost optimization: 40% savings achieved by right-sizing function memory and
-                    implementing intelligent cold-start warming strategies.
+                    Led a security review of the geospatial platform that addressed a query-builder injection risk
+                    and token-handling concerns, and built deny-first IAM with audit logging in Ledgerly.
                   </CardContent>
                 </Reveal>
               </div>
