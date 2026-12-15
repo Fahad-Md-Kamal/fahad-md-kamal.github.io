@@ -5,7 +5,7 @@ interface ParticlePortraitProps {
   className?: string
 }
 
-interface PortraitData { x: number[]; y: number[]; s: number[] }
+interface PortraitData { aspect: number; x: number[]; y: number[]; s: number[] }
 interface P { x: number; y: number; hx: number; hy: number; hx0: number; hy0: number; vx: number; vy: number; s: number; a: number; accent: boolean }
 
 // The portrait is drawn only from particles: a precomputed cloud of points that traces the
@@ -26,8 +26,8 @@ export default function ParticlePortrait({ alt, className = '' }: ParticlePortra
     let visible = true
     let cancelled = false
     const pointer = { x: -9999, y: -9999 }
-    let main = '99,102,241'
-    let accent = '168,85,247'
+    let main = '45,230,200'
+    let accent = '255,92,46'
 
     const hslToRgb = (v: string) => {
       const m = v.trim().match(/([\d.]+)[\s,]+([\d.]+)%[\s,]+([\d.]+)%/)
@@ -42,8 +42,8 @@ export default function ParticlePortrait({ alt, className = '' }: ParticlePortra
     }
     const readColors = () => {
       const style = getComputedStyle(document.documentElement)
-      main = hslToRgb(style.getPropertyValue('--primary')) ?? main
-      accent = hslToRgb(style.getPropertyValue('--secondary')) ?? accent
+      main = hslToRgb(style.getPropertyValue('--aqua')) ?? main
+      accent = hslToRgb(style.getPropertyValue('--primary')) ?? accent
     }
 
     const resize = () => {
@@ -57,9 +57,9 @@ export default function ParticlePortrait({ alt, className = '' }: ParticlePortra
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
-      const unit = Math.max(1, w / 280)
+      const unit = Math.max(0.8, w / 380)
       for (const p of particles) {
-        const size = (0.8 + p.s * 0.55) * unit
+        const size = (0.75 + p.s * 0.4) * unit
         ctx.fillStyle = `rgba(${p.accent ? accent : main},${p.a})`
         ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size)
       }
@@ -105,8 +105,8 @@ export default function ParticlePortrait({ alt, className = '' }: ParticlePortra
           hx0, hy0, hx: hx0 * w, hy: hy0 * h,
           x: reduced ? hx0 * w : Math.random() * w, y: reduced ? hy0 * h : Math.random() * h,
           vx: 0, vy: 0, s: data.s[i],
-          a: 0.35 + data.s[i] * 0.2,
-          accent: Math.random() < 0.12,
+          a: 0.5 + data.s[i] * 0.15,
+          accent: Math.random() < 0.08,
         }
       }) as P[]
       resize()

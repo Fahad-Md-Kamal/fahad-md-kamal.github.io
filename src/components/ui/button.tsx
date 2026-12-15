@@ -15,9 +15,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<Variant, string> = {
   default:
-    "bg-gradient-to-r from-primary to-primary/80 text-white shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_8px_20px_-8px_hsl(var(--primary)/0.65)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_10px_28px_-6px_hsl(var(--primary)/0.75)] hover:-translate-y-0.5",
-  secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:-translate-y-0.5",
-  outline: "border border-border/70 bg-transparent hover:bg-text-primary/[0.05] hover:border-primary/50",
+    "bg-gradient-to-r from-primary to-pink text-primary-foreground font-semibold shadow-[0_1px_0_0_rgba(255,255,255,0.2)_inset,0_8px_22px_-8px_hsl(var(--pink)/0.7)] hover:shadow-[0_1px_0_0_rgba(255,255,255,0.2)_inset,0_12px_30px_-6px_hsl(var(--pink)/0.8)] hover:brightness-110 hover:-translate-y-0.5",
+  secondary: "bg-gradient-to-r from-secondary to-blue text-secondary-foreground font-semibold hover:brightness-110 hover:-translate-y-0.5",
+  outline: "border border-primary/40 bg-transparent hover:bg-primary/10 hover:border-primary",
   ghost: "hover:bg-text-primary/[0.07]",
   link: "text-primary underline-offset-4 hover:underline",
   destructive: "bg-destructive text-white hover:bg-destructive/90",

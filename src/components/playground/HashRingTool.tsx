@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { FieldLabel, Note, Segmented } from './shared'
 
-const NODE_COLORS = ['#38bdf8', '#f59e0b', '#22c55e', '#f472b6', '#fb923c', '#a78bfa']
+const NODE_COLORS = ['#ff7c52', '#ffc533', '#2de6c8', '#ff5fa2', '#c25cff', '#5ab0ff']
 const NODE_NAMES = ['node-A', 'node-B', 'node-C', 'node-D', 'node-E', 'node-F']
 const KEY_COUNT = 40
 

@@ -18,10 +18,10 @@ export default function Hero({ profile }: HeroProps) {
 
   // Every number says where it comes from.
   const proof = [
-    { value: `${years}+`, label: 'years building production backends' },
-    { value: '3K+', label: 'daily users on the Mevrik platform' },
-    { value: '99.9%', label: 'availability on that platform' },
-    { value: '5M+', label: 'records through the data pipelines' },
+    { value: `${years}+`, label: 'years building production backends', color: '--primary' },
+    { value: '3K+', label: 'daily users on the Mevrik platform', color: '--aqua' },
+    { value: '99.9%', label: 'availability on that platform', color: '--pink' },
+    { value: '5M+', label: 'records through the data pipelines', color: '--sun' },
   ]
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -30,7 +30,8 @@ export default function Hero({ profile }: HeroProps) {
     <section id="hero" className="relative min-h-screen flex items-center overflow-hidden bg-background pt-24 pb-12 px-4">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-32 left-1/4 w-[32rem] h-[32rem] rounded-full bg-primary/20 blur-[120px] animate-float-slow" />
-        <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-secondary/20 blur-[120px] animate-float-slower" />
+        <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-secondary/25 blur-[120px] animate-float-slower" />
+        <div className="absolute -bottom-24 left-1/2 w-[26rem] h-[26rem] rounded-full bg-aqua/15 blur-[120px] animate-float-slow" />
       </div>
 
       <div className="section-container relative w-full">
@@ -43,9 +44,9 @@ export default function Hero({ profile }: HeroProps) {
               </div>
             )}
 
-            <p className="font-mono text-sm text-primary mb-3 animate-fade-in">Hi, I'm {profile.name}.</p>
+            <p className="font-mono text-sm text-aqua mb-3 animate-fade-in">Hi, I'm {profile.name}.</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.08] tracking-tight mb-5 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Senior backend engineer who ships <span className="gradient-text">secure, scalable systems</span> and production AI.
+              Backend engineer who ships <span className="gradient-text">secure, scalable systems</span> and production AI.
             </h1>
             {profile.slogan && (
               <p className="text-lg sm:text-xl font-display font-medium text-text-primary/90 mb-3 animate-fade-in" style={{ animationDelay: '0.15s' }}>
@@ -109,7 +110,7 @@ export default function Hero({ profile }: HeroProps) {
               <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-primary/25 to-secondary/25 blur-3xl" />
               <ParticlePortrait
                 alt={`${profile.name}, drawn in particles`}
-                className="relative w-[16rem] h-[16rem] sm:w-[20rem] sm:h-[20rem] md:w-[26rem] md:h-[26rem] touch-pan-y"
+                className="relative w-[15rem] h-[18.75rem] sm:w-[19rem] sm:h-[23.75rem] md:w-[25rem] md:h-[31.25rem] touch-pan-y"
               />
             </div>
           </div>
@@ -120,7 +121,7 @@ export default function Hero({ profile }: HeroProps) {
             <div key={p.label} className="bg-surface/80 backdrop-blur px-4 py-4 sm:py-5 text-center md:text-left">
               <dt className="sr-only">{p.label}</dt>
               <dd>
-                <CountUp value={p.value} className="block text-2xl sm:text-3xl font-display font-bold text-primary" />
+                <CountUp value={p.value} className="block text-2xl sm:text-3xl font-display font-bold" style={{ color: `hsl(var(${p.color}))` }} />
                 <span className="block text-xs sm:text-sm text-text-secondary mt-1 leading-snug">{p.label}</span>
               </dd>
             </div>

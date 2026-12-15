@@ -5,62 +5,73 @@
 @layer base {
   :root {
     --radius: 0.9rem;
-    --background: 224 36% 6%;
-    --foreground: 220 20% 93%;
-    --card: 222 28% 11%;
-    --card-foreground: 220 20% 93%;
-    --popover: 222 28% 11%;
-    --popover-foreground: 220 20% 93%;
-    --primary: 199 89% 55%;
-    --primary-foreground: 224 36% 6%;
-    --secondary: 267 80% 74%;
-    --secondary-foreground: 224 36% 6%;
-    --muted: 222 24% 14%;
-    --muted-foreground: 220 12% 68%;
-    --accent: 222 24% 14%;
-    --accent-foreground: 220 20% 93%;
+    --background: 252 32% 6%;
+    --foreground: 40 30% 96%;
+    --card: 252 26% 11%;
+    --card-foreground: 40 30% 96%;
+    --popover: 252 26% 11%;
+    --popover-foreground: 40 30% 96%;
+    --primary: 14 100% 63%;
+    --primary-foreground: 252 32% 6%;
+    --secondary: 285 90% 70%;
+    --secondary-foreground: 252 32% 6%;
+    --muted: 252 22% 15%;
+    --muted-foreground: 250 14% 72%;
+    --accent: 252 22% 15%;
+    --accent-foreground: 40 30% 96%;
     --destructive: 0 84% 60%;
-    --border: 220 20% 20%;
-    --input: 220 20% 20%;
-    --ring: 199 89% 55%;
-    --chart-1: 199 89% 55%;
-    --chart-2: 267 80% 74%;
-    --chart-3: 222 24% 14%;
-    --chart-4: 220 12% 68%;
-    --chart-5: 220 20% 20%;
-    --text-primary: 220 20% 93%;
-    --text-secondary: 220 12% 68%;
-    --surface: 222 26% 10%;
+    --border: 252 20% 21%;
+    --input: 252 20% 21%;
+    --ring: 14 100% 63%;
+    --chart-1: 14 100% 63%;
+    --chart-2: 285 90% 70%;
+    --chart-3: 172 82% 52%;
+    --chart-4: 44 100% 60%;
+    --chart-5: 335 92% 66%;
+    --text-primary: 40 30% 96%;
+    --text-secondary: 250 14% 74%;
+    --surface: 252 28% 9%;
+    /* Extra accents for variety: aqua, pink and sun */
+    --aqua: 172 82% 52%;
+    --pink: 335 92% 66%;
+    --sun: 44 100% 60%;
+    --blue: 212 95% 66%;
+    --lime: 92 78% 58%;
     color-scheme: dark;
   }
-  
+
   .light {
-    --background: 222 30% 89%;
-    --foreground: 224 36% 12%;
-    --card: 220 45% 96%;
-    --card-foreground: 224 36% 12%;
-    --popover: 220 45% 96%;
-    --popover-foreground: 224 36% 12%;
-    --primary: 199 90% 30%;
+    --background: 270 45% 95%;
+    --foreground: 252 40% 12%;
+    --card: 270 60% 99%;
+    --card-foreground: 252 40% 12%;
+    --popover: 270 60% 99%;
+    --popover-foreground: 252 40% 12%;
+    --primary: 12 90% 44%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 262 62% 52%;
+    --secondary: 282 70% 46%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 222 24% 84%;
-    --muted-foreground: 222 18% 30%;
-    --accent: 222 24% 84%;
-    --accent-foreground: 224 36% 12%;
+    --muted: 270 30% 90%;
+    --muted-foreground: 252 20% 32%;
+    --accent: 270 30% 90%;
+    --accent-foreground: 252 40% 12%;
     --destructive: 0 72% 46%;
-    --border: 222 20% 74%;
-    --input: 222 20% 74%;
-    --ring: 199 90% 30%;
-    --chart-1: 199 90% 30%;
-    --chart-2: 262 62% 52%;
-    --chart-3: 222 24% 84%;
-    --chart-4: 222 18% 30%;
-    --chart-5: 222 20% 74%;
-    --text-primary: 224 36% 12%;
-    --text-secondary: 222 20% 28%;
-    --surface: 222 26% 85%;
+    --border: 270 25% 82%;
+    --input: 270 25% 82%;
+    --ring: 12 90% 44%;
+    --chart-1: 12 90% 44%;
+    --chart-2: 282 70% 46%;
+    --chart-3: 174 90% 26%;
+    --chart-4: 36 95% 38%;
+    --chart-5: 335 80% 46%;
+    --text-primary: 252 40% 12%;
+    --text-secondary: 252 22% 30%;
+    --surface: 270 35% 92%;
+    --aqua: 174 90% 26%;
+    --pink: 335 80% 46%;
+    --sun: 36 95% 38%;
+    --blue: 214 85% 42%;
+    --lime: 98 70% 28%;
     color-scheme: light;
   }
 }
@@ -107,15 +118,39 @@
   }
   .section-eyebrow::before {
     content: "";
-    @apply w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_10px_2px_hsl(var(--primary)/0.7)];
+    @apply w-2 h-2 rounded-full shadow-[0_0_12px_2px_hsl(var(--pink)/0.6)];
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--pink)));
   }
 
   .section-title {
     @apply text-3xl sm:text-4xl font-display font-semibold tracking-tight text-text-primary mb-4;
   }
+  /* A short sunset-gradient bar under every section title */
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 0.75rem;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--pink)), hsl(var(--secondary)));
+  }
+
+  /* Cards with a coloured top edge: set --from / --to (hsl triplets) on the card */
+  .card-accent {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-accent::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background-image: linear-gradient(90deg, hsl(var(--from)), hsl(var(--to)));
+  }
 
   .gradient-text {
-    background-image: linear-gradient(115deg, hsl(var(--primary)) 10%, hsl(var(--secondary)) 90%);
+    background-image: linear-gradient(115deg, hsl(var(--primary)) 0%, hsl(var(--pink)) 50%, hsl(var(--secondary)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -176,7 +211,53 @@
   animation: flow-dot 2.4s linear infinite;
 }
 
+/* Skill constellation: each star drifts a couple of pixels, out of step with its neighbours */
+@keyframes star-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2px, -3px); }
+}
+.star {
+  animation: star-drift 6s ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0); }
+  4% { opacity: 0.9; }
+  14% { opacity: 0; transform: translate(260px, 120px); }
+  100% { opacity: 0; transform: translate(260px, 120px); }
+}
+.shoot {
+  opacity: 0;
+  animation: shoot 11s ease-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.55; }
+}
+.twinkle {
+  animation: twinkle 5s ease-in-out infinite;
+}
+.star:focus-visible circle:nth-of-type(2) {
+  stroke: hsl(var(--text-primary));
+  stroke-width: 1.5px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .star,
+  .twinkle,
+  .spin-slow,
+  .shoot {
+    animation: none;
+  }
+  .twinkle {
+    opacity: 0.3;
+  }
   .flow-dot {
     animation: none;
     opacity: 0;
@@ -189,11 +270,17 @@
 @layer components {
   .section-glow {
     border-top: 1px solid hsl(var(--border) / 0.45);
-    background-image: radial-gradient(
-      56rem 30rem at var(--glow-x, 0%) var(--glow-y, 0%),
-      hsl(var(--glow, var(--primary)) / 0.1),
-      transparent 70%
-    );
+    background-image:
+      radial-gradient(
+        56rem 30rem at var(--glow-x, 0%) var(--glow-y, 0%),
+        hsl(var(--glow, var(--primary)) / 0.16),
+        transparent 70%
+      ),
+      radial-gradient(
+        40rem 24rem at calc(100% - var(--glow-x, 0%)) calc(100% - var(--glow-y, 0%)),
+        hsl(var(--glow2, var(--aqua)) / 0.09),
+        transparent 70%
+      );
   }
 
   /* Playground: darker "workbench" with a dot grid, clearly different from the sections around it. */

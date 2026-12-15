@@ -77,7 +77,7 @@ function App() {
         <Highlights />
         <Experience experience={experience} profile={profile} />
         <Projects projects={projects} />
-        <Skills skills={skills} />
+        <Skills skills={skills} projects={projects} />
         <About profile={profile} projectCount={totalProjects} />
         <Testimonials testimonials={testimonials} />
         <Education education={education} />

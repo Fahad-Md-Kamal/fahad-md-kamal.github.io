@@ -2,6 +2,7 @@
   "highlights": [
     {
       "id": "rag",
+      "accent": "coral",
       "metric": "60%",
       "metricLabel": "less manual reporting",
       "title": "AI report generation (RAG)",
@@ -13,6 +14,7 @@
     },
     {
       "id": "geo",
+      "accent": "aqua",
       "metric": "5M+",
       "metricLabel": "records processed",
       "title": "Serverless geospatial pipeline",
@@ -24,6 +26,7 @@
     },
     {
       "id": "aegis",
+      "accent": "violet",
       "metric": "AI + PHI",
       "metricLabel": "with a clinician in the loop",
       "title": "AEGIS healthcare platform",

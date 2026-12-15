@@ -32,7 +32,7 @@ export default function About({ profile, projectCount }: AboutProps) {
   ]
 
   return (
-    <section id="about" className="py-20 md:py-28 bg-surface/90 section-glow [--glow-x:0%] [--glow-y:0%]">
+    <section id="about" className="py-20 md:py-28 bg-surface/90 section-glow [--glow:var(--pink)] [--glow2:var(--blue)] [--glow-x:0%] [--glow-y:0%]">
       <div className="section-container">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
@@ -42,7 +42,7 @@ export default function About({ profile, projectCount }: AboutProps) {
             </div>
             <RevealText as="h2" text="The engineer behind the systems" className="section-title mb-4" />
             <p className="text-lg text-text-secondary max-w-3xl leading-relaxed">
-              Senior backend engineer building multi-tenant SaaS, healthcare, and data platforms in Python and Go, with production AI/LLM integration.
+              Backend engineer building multi-tenant SaaS, healthcare, and data platforms in Python and Go, with production AI/LLM integration.
             </p>
           </Reveal>
 

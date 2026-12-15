@@ -51,6 +51,7 @@ interface Particle {
 
 interface Palette {
   star: string
+  aqua: string
   primary: string
   secondary: string
   gold: string
@@ -68,11 +69,14 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 function readPalette(light: boolean): Palette {
-  const primary = cssVar('--primary') || '199 89% 55%'
-  const secondary = cssVar('--secondary') || '267 80% 74%'
+  const primary = cssVar('--primary') || '14 100% 63%'
+  const secondary = cssVar('--secondary') || '285 90% 70%'
+  const aqua = cssVar('--aqua') || '172 82% 52%'
+  const pink = cssVar('--pink') || '335 92% 66%'
+  const sun = cssVar('--sun') || '44 100% 60%'
   return light
-    ? { star: primary, primary, secondary, gold: '38 92% 45%', pink: '330 75% 52%' }
-    : { star: cssVar('--text-primary') || '220 20% 93%', primary, secondary, gold: '45 100% 62%', pink: '330 90% 68%' }
+    ? { star: primary, aqua, primary, secondary, gold: sun, pink }
+    : { star: cssVar('--text-primary') || '40 30% 96%', aqua, primary, secondary, gold: sun, pink }
 }
 
 function createEngine(canvas: HTMLCanvasElement) {
@@ -102,7 +106,7 @@ function createEngine(canvas: HTMLCanvasElement) {
 
   const pickColor = (): keyof Palette => {
     const r = Math.random()
-    return r < 0.62 ? 'star' : r < 0.82 ? 'primary' : 'secondary'
+    return r < 0.4 ? 'star' : r < 0.55 ? 'primary' : r < 0.7 ? 'aqua' : r < 0.85 ? 'secondary' : 'pink'
   }
 
   const spawnStar = () =>
@@ -119,7 +123,7 @@ function createEngine(canvas: HTMLCanvasElement) {
   }
 
   const spawnNode = () =>
-    make('node', { x: rand(0, w), y: rand(0, h), vx: rand(-16, 16), vy: rand(-16, 16), size: rand(1.4, 2.8), color: Math.random() < 0.65 ? 'primary' : Math.random() < 0.6 ? 'secondary' : 'star' })
+    make('node', { x: rand(0, w), y: rand(0, h), vx: rand(-16, 16), vy: rand(-16, 16), size: rand(1.4, 2.8), color: ((['primary', 'aqua', 'secondary', 'pink', 'gold'] as const)[Math.floor(Math.random() * 5)]) })
 
   const spawnEmber = (scatter: boolean) => {
     const vy = -rand(16, 44)
@@ -127,7 +131,7 @@ function createEngine(canvas: HTMLCanvasElement) {
     const age = scatter ? rand(0, life * 0.9) : 0
     return make('ember', {
       x: rand(0, w), y: h + 10 + vy * age, vy, size: rand(1, 2.8), age, life,
-      color: Math.random() < 0.5 ? 'gold' : Math.random() < 0.5 ? 'primary' : 'secondary',
+      color: (['gold', 'primary', 'pink', 'aqua', 'secondary'] as const)[Math.floor(Math.random() * 5)],
     })
   }
 
@@ -452,7 +456,7 @@ function createEngine(canvas: HTMLCanvasElement) {
           const d = Math.hypot(dx, dy)
           if (d > reach) continue
           const a = Math.min(alphaOf(nodes[i]), alphaOf(nodes[j]))
-          ctx.strokeStyle = fill('primary', (1 - d / reach) * 0.35 * a)
+          ctx.strokeStyle = fill(nodes[i].color, (1 - d / reach) * 0.38 * a)
           ctx.beginPath()
           ctx.moveTo(nodes[i].x, nodes[i].y)
           ctx.lineTo(nodes[j].x, nodes[j].y)

@@ -99,7 +99,7 @@ export default function Projects({ projects }: ProjectsProps) {
   const selectedIndex = selectedProject ? allProjects.findIndex(p => p.id === selectedProject.id) : -1
 
   return (
-    <section id="projects" className="py-20 md:py-28 bg-surface/90 section-glow [--glow-x:50%] [--glow-y:0%]">
+    <section id="projects" className="py-20 md:py-28 bg-surface/90 section-glow [--glow:var(--blue)] [--glow2:var(--primary)] [--glow-x:50%] [--glow-y:0%]">
       <div className="section-container">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}

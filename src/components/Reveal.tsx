@@ -10,7 +10,7 @@ interface RevealProps {
 }
 
 // Fade + slide-up wrapper for cards/images/blocks as they scroll into view.
-export default function Reveal({ children, delay = 0, className = '', as: Tag = 'div', ...rest }: RevealProps) {
+export default function Reveal({ children, delay = 0, className = '', as: Tag = 'div', style, ...rest }: RevealProps) {
   const { ref, inView } = useInView<HTMLElement>()
 
   return React.createElement(
@@ -20,8 +20,8 @@ export default function Reveal({ children, delay = 0, className = '', as: Tag = 
       className: `${className} transition-all duration-500 ease-out ${
         inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`,
-      style: { transitionDelay: `${delay}ms` },
       ...rest,
+      style: { ...(style as React.CSSProperties), transitionDelay: `${delay}ms` },
     },
     children
   )

@@ -1,6 +1,6 @@
 # 👋 Who I Am?
 
-- 🧑‍💻 A **Senior Software Engineer** (`Python`, `Backend & Full Stack`) based in **[Dhaka](https://en.wikipedia.org/wiki/Dhaka), [Bangladesh](https://en.wikipedia.org/wiki/Bangladesh)**.
+- 🧑‍💻 A **Software Engineer** (`Python`, `Backend & Full Stack`) based in **[Dhaka](https://en.wikipedia.org/wiki/Dhaka), [Bangladesh](https://en.wikipedia.org/wiki/Bangladesh)**.
 - 💼 5+ years building production backend systems — SaaS platforms, geospatial data pipelines, and enterprise APIs.
 - 🚀 Currently working with **FastAPI/Django microservices**, **geospatial data pipelines**, and **AWS-based async processing**.
 - 📄 [Resume](https://flowcv.com/resume/69kur1fdef)
