@@ -12,6 +12,7 @@ type SceneName = 'stars' | 'glyphs' | 'network' | 'embers' | 'binary' | 'firewor
 
 const SCENE_FOR_SECTION: Record<string, SceneName> = {
   hero: 'stars',
+  highlights: 'stars',
   about: 'glyphs',
   skills: 'glyphs',
   projects: 'network',

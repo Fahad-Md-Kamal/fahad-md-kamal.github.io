@@ -21,7 +21,7 @@ export default function Services({ services, profile }: ServicesProps) {
         <div className="max-w-6xl mx-auto">
           <Reveal className="mb-16">
             <div className="section-eyebrow">
-              <RevealText text="Work With Me" />
+              <RevealText text="Also available for freelance" />
             </div>
             <RevealText as="h2" text={services.headline} className="section-title mb-4" />
             <p className="text-lg text-text-secondary max-w-3xl leading-relaxed">{services.intro}</p>

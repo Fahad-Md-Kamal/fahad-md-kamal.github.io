@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import AmbientBackground from './components/AmbientBackground'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Highlights from './components/Highlights'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
@@ -73,12 +74,12 @@ function App() {
       
       <main>
         <Hero profile={profile} projectCount={totalProjects} />
-        <About profile={profile} projectCount={totalProjects} />
-        <Skills skills={skills} />
-        <Projects projects={projects} />
-        <Services services={services} profile={profile} />
-        <Testimonials testimonials={testimonials} />
+        <Highlights />
         <Experience experience={experience} profile={profile} />
+        <Projects projects={projects} />
+        <Skills skills={skills} />
+        <About profile={profile} projectCount={totalProjects} />
+        <Testimonials testimonials={testimonials} />
         <Education education={education} />
         {hasCertifications && <Certifications certifications={visibleCertifications} />}
         <GithubActivity profile={profile} />
@@ -86,6 +87,7 @@ function App() {
         <Suspense fallback={<div id="playground" className="min-h-[24rem]" />}>
           <Playground />
         </Suspense>
+        <Services services={services} profile={profile} />
         <Contact profile={profile} />
       </main>
       

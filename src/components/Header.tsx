@@ -54,20 +54,21 @@ export default function Header({ profile, hasCertifications = true, hasTestimoni
   }, [isDropdownOpen])
 
   const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Services', href: '#services' },
-    ...(hasTestimonials ? [{ label: 'Reviews', href: '#testimonials' }] : []),
+    { label: 'Highlights', href: '#highlights' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'About', href: '#about' },
+    ...(hasTestimonials ? [{ label: 'Reviews', href: '#testimonials' }] : []),
     { label: 'Education', href: '#education' },
     ...(hasCertifications ? [{ label: 'Certifications', href: '#certifications' }] : []),
     { label: 'Blog', href: '#blogs' },
     { label: 'Playground', href: '#playground' },
+    { label: 'Freelance', href: '#services' },
   ]
 
   // The desktop bar shows only the main sections; the rest live under "More".
-  const topIds = ['about', 'projects', 'experience', 'blogs', 'playground']
+  const topIds = ['highlights', 'experience', 'projects', 'skills', 'playground']
   const topLinks = navLinks.filter(l => topIds.includes(l.href.slice(1)))
   const moreLinks = navLinks.filter(l => !topIds.includes(l.href.slice(1)))
   const moreActive = moreLinks.some(l => l.href.slice(1) === activeSection)
