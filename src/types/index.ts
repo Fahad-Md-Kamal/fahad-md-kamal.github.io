@@ -158,6 +158,9 @@ export interface Project {
   impact?: ProjectImpact;
   context?: string;
   design_decisions?: string[];
+  role?: string;
+  headlineMetrics?: { value: string; label: string }[];
+  flow?: string[];
   links: ProjectLinks;
   // Legacy support for old format
   features?: string[];

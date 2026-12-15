@@ -96,6 +96,7 @@ export default function Projects({ projects }: ProjectsProps) {
   const allProjects = [...systemsProjects, ...aiProjects]
 
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const selectedIndex = selectedProject ? allProjects.findIndex(p => p.id === selectedProject.id) : -1
 
   return (
     <section id="projects" className="py-20 md:py-28 bg-surface/90 section-glow [--glow-x:50%] [--glow-y:0%]">
@@ -263,7 +264,14 @@ export default function Projects({ projects }: ProjectsProps) {
       </div>
 
       {selectedProject && (
-        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          position={{ index: selectedIndex, total: allProjects.length }}
+          prev={allProjects[selectedIndex - 1]}
+          next={allProjects[selectedIndex + 1]}
+          onNavigate={setSelectedProject}
+        />
       )}
     </section>
   )

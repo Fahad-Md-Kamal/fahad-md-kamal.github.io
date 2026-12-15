@@ -3,9 +3,12 @@ import type { ComponentType, ReactNode, SVGProps } from 'react'
 import type { Project } from '../types'
 import { Button } from './ui/button'
 import { ProjectImage } from './ProjectImage'
+import CountUp from './CountUp'
+import Reveal from './Reveal'
 import {
   IconActivity,
   IconArrowRight,
+  IconBriefcase,
   IconCalendar,
   IconCheck,
   IconClose,
@@ -104,12 +107,43 @@ function LinkButton({ href, Icon, children, tone }: { href: string; Icon: IconTy
   )
 }
 
-export default function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+interface ProjectModalProps {
+  project: Project
+  onClose: () => void
+  // Step through the other case studies without closing the modal.
+  position?: { index: number; total: number }
+  prev?: Project
+  next?: Project
+  onNavigate?: (project: Project) => void
+}
+
+// How the pieces fit together, as a row of steps that fade in one after another.
+function FlowDiagram({ steps }: { steps: string[] }) {
+  return (
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-3" aria-label="System flow">
+      {steps.map((step, i) => (
+        <li key={step} className="flex items-center gap-2">
+          <Reveal delay={i * 140}>
+            <span className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-primary/[0.07] px-3 py-2 text-sm text-text-primary">
+              <span className="font-mono text-[11px] text-primary">{i + 1}</span>
+              {step}
+            </span>
+          </Reveal>
+          {i < steps.length - 1 && <IconArrowRight width={15} height={15} className="shrink-0 text-text-secondary/70" aria-hidden="true" />}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export default function ProjectModal({ project, onClose, position, prev, next, onNavigate }: ProjectModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowLeft' && prev && onNavigate) onNavigate(prev)
+      else if (e.key === 'ArrowRight' && next && onNavigate) onNavigate(next)
     }
     window.addEventListener('keydown', handler)
     const previousOverflow = document.body.style.overflow
@@ -119,7 +153,13 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
       window.removeEventListener('keydown', handler)
       document.body.style.overflow = previousOverflow
     }
-  }, [onClose])
+  }, [onClose, prev, next, onNavigate])
+
+  // Each case study opens at the top.
+  const scrollRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 })
+  }, [project.id])
 
   const isNda = project.type === 'NDA'
   const inProgress = project.status === 'In Progress'
@@ -146,6 +186,7 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
       onClick={onClose}
     >
       <div
+        ref={scrollRef}
         className="max-h-[92dvh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-t-3xl border border-border/60 bg-surface shadow-glow-lg animate-sheet-up sm:max-h-[88vh] sm:rounded-2xl sm:animate-slide-up"
         onClick={e => e.stopPropagation()}
       >
@@ -171,6 +212,9 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
         {/* Header */}
         <div className="p-5 sm:p-7">
           <div className="mb-3 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-secondary">
+              Case study{position ? ` ${position.index + 1} / ${position.total}` : ''}
+            </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
               <IconLayers width={13} height={13} />
               {project.category}
@@ -208,7 +252,26 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
               {isNda ? <IconLock width={13} height={13} /> : <IconCode width={13} height={13} />}
               {isNda ? 'Client work · NDA' : 'Personal project'}
             </span>
+            {project.role && (
+              <span className={chipClass}>
+                <IconBriefcase width={13} height={13} />
+                {project.role}
+              </span>
+            )}
           </div>
+
+          {project.headlineMetrics && project.headlineMetrics.length > 0 && (
+            <dl className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border/60 bg-border/60 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
+              {project.headlineMetrics.map(m => (
+                <div key={m.label} className="bg-background/60 px-4 py-3.5">
+                  <dd>
+                    <CountUp value={m.value} className="block font-display text-2xl font-bold text-primary" />
+                  </dd>
+                  <dt className="mt-0.5 text-xs leading-snug text-text-secondary">{m.label}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <div className="mt-5 flex flex-wrap gap-2.5">
             {!isNda && live && (
@@ -248,10 +311,34 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
             )}
 
             <section>
-              <SectionHeading Icon={IconCode}>What I built</SectionHeading>
+              <SectionHeading Icon={IconCode}>The solution</SectionHeading>
               <p className="leading-relaxed text-text-secondary">{project.description}</p>
             </section>
 
+            {project.flow && project.flow.length > 1 && (
+              <section>
+                <SectionHeading Icon={IconWorkflow}>How it fits together</SectionHeading>
+                <FlowDiagram steps={project.flow} />
+              </section>
+            )}
+
+            {project.design_decisions && project.design_decisions.length > 0 && (
+              <section>
+                <SectionHeading Icon={IconLightbulb} tone="secondary">
+                  How I approached it
+                </SectionHeading>
+                <ol className="space-y-3">
+                  {project.design_decisions.map((decision, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-secondary/30 bg-secondary/10 font-mono text-xs text-secondary">
+                        {index + 1}
+                      </span>
+                      <span className="text-sm leading-relaxed text-text-secondary">{decision}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
             {project.impact && (
               <section>
                 <SectionHeading Icon={IconTrendingUp}>Results</SectionHeading>
@@ -274,23 +361,6 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
               </section>
             )}
 
-            {project.design_decisions && project.design_decisions.length > 0 && (
-              <section>
-                <SectionHeading Icon={IconLightbulb} tone="secondary">
-                  Key decisions
-                </SectionHeading>
-                <ol className="space-y-3">
-                  {project.design_decisions.map((decision, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-secondary/30 bg-secondary/10 font-mono text-xs text-secondary">
-                        {index + 1}
-                      </span>
-                      <span className="text-sm leading-relaxed text-text-secondary">{decision}</span>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
           </div>
 
           <aside className="min-w-0 space-y-4">
@@ -332,7 +402,7 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
                 <IconMessage width={18} height={18} />
               </span>
-              <p className="text-sm text-text-primary sm:text-base">Need something similar built for your product?</p>
+              <p className="text-sm text-text-primary sm:text-base">Want to talk through this work, or something like it?</p>
             </div>
             <Button
               onClick={() => {
@@ -341,10 +411,27 @@ export default function ProjectModal({ project, onClose }: { project: Project; o
               }}
               className="gap-2"
             >
-              Let&apos;s talk
+              Get in touch
               <IconArrowRight width={16} height={16} />
             </Button>
           </div>
+
+          {(prev || next) && onNavigate && (
+            <nav aria-label="Other case studies" className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
+              {prev ? (
+                <button type="button" onClick={() => onNavigate(prev)} className="group rounded-2xl border border-border/60 bg-background/40 p-4 text-left transition-colors hover:border-primary/50">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-text-secondary">← Previous</div>
+                  <div className="mt-1 text-sm font-medium text-text-primary group-hover:text-primary">{prev.title}</div>
+                </button>
+              ) : <span />}
+              {next && (
+                <button type="button" onClick={() => onNavigate(next)} className="group rounded-2xl border border-border/60 bg-background/40 p-4 text-left transition-colors hover:border-primary/50 sm:text-right">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-text-secondary">Next →</div>
+                  <div className="mt-1 text-sm font-medium text-text-primary group-hover:text-primary">{next.title}</div>
+                </button>
+              )}
+            </nav>
+          )}
         </div>
       </div>
     </div>
