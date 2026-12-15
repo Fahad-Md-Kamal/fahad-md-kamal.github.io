@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface ParticlePortraitProps {
   src: string
@@ -6,109 +6,75 @@ interface ParticlePortraitProps {
   className?: string
 }
 
-interface P { x: number; y: number; hx: number; hy: number; vx: number; vy: number; s: number; c: number }
+interface P { x: number; y: number; hx: number; hy: number; vx: number; vy: number; r: number; g: number; b: number }
 
-// Draws the portrait out of particles: they swarm in from random spots, settle into the sketch,
-// shimmer gently, and scatter away from the pointer. Reduced-motion visitors get the settled picture.
+const SETTLE_MS = 2600 // how long the particles swarm before the real photo fades in
+
+// The headshot assembles itself out of particles in the photo's own colours, then resolves into
+// the real photo. Until it resolves, particles scatter away from the pointer.
+// Visitors who prefer reduced motion just get the photo.
 export default function ParticlePortrait({ src, alt, className = '' }: ParticlePortraitProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [revealed, setRevealed] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
+    if (revealed) return
     const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let particles: P[] = []
     let raf = 0
-    let visible = true
-    let w = 0, h = 0, dpr = 1
+    let w = 0, h = 0, size = 1.5
     const pointer = { x: -9999, y: -9999 }
-    let rgb = '99,102,241'
-
-    const readColors = () => {
-      const v = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()
-      const m = v.match(/([\d.]+)[\s,]+([\d.]+)%[\s,]+([\d.]+)%/)
-      if (m) {
-        const [hh, ss, ll] = [parseFloat(m[1]), parseFloat(m[2]) / 100, parseFloat(m[3]) / 100]
-        const a = ss * Math.min(ll, 1 - ll)
-        const f = (n: number) => {
-          const k = (n + hh / 30) % 12
-          return Math.round(255 * (ll - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))))
-        }
-        rgb = `${f(0)},${f(8)},${f(4)}`
-      }
-    }
+    const start = performance.now()
 
     const resize = () => {
       const r = canvas.getBoundingClientRect()
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = r.width; h = r.height
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
     const build = (img: HTMLImageElement) => {
-      const cols = 110
-      const rows = Math.round(cols * (img.naturalHeight / img.naturalWidth))
+      const cols = w < 220 ? 64 : 88
       const off = document.createElement('canvas')
-      off.width = cols; off.height = rows
+      off.width = cols; off.height = cols
       const o = off.getContext('2d', { willReadFrequently: true })!
-      o.drawImage(img, 0, 0, cols, rows)
-      const data = o.getImageData(0, 0, cols, rows).data
-      const list: P[] = []
-      for (let y = 0; y < rows; y++) {
+      o.drawImage(img, 0, 0, cols, cols)
+      const data = o.getImageData(0, 0, cols, cols).data
+      size = (w / cols) * 1.25
+      particles = []
+      for (let y = 0; y < cols; y++) {
         for (let x = 0; x < cols; x++) {
           const i = (y * cols + x) * 4
-          const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]
-          const dark = 1 - lum / 255
-          if (dark < 0.22 || Math.random() > 0.35 + dark) continue
           const hx = ((x + 0.5) / cols) * w
-          const hy = ((y + 0.5) / rows) * h
-          list.push({
-            hx, hy,
-            x: reduced ? hx : Math.random() * w,
-            y: reduced ? hy : Math.random() * h,
-            vx: 0, vy: 0,
-            s: 0.7 + dark * 1.3,
-            c: Math.random() < 0.18 ? 1 : 0, // a few accent-coloured sparks
-          })
+          const hy = ((y + 0.5) / cols) * h
+          particles.push({ hx, hy, x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, r: data[i], g: data[i + 1], b: data[i + 2] })
         }
       }
-      particles = list
     }
 
-    const draw = () => {
+    const frame = () => {
       ctx.clearRect(0, 0, w, h)
+      const R = 60
       for (const p of particles) {
-        ctx.fillStyle = p.c ? 'rgba(168,85,247,0.95)' : `rgba(${rgb},0.9)`
-        ctx.fillRect(p.x, p.y, p.s, p.s)
-      }
-    }
-
-    const step = (t: number) => {
-      if (visible) {
-        const R = 55
-        for (const p of particles) {
-          // spring home, plus a slow shimmer so the portrait feels alive
-          const tx = p.hx + Math.sin(t / 900 + p.hy * 0.05) * 0.6
-          const ty = p.hy + Math.cos(t / 1100 + p.hx * 0.05) * 0.6
-          p.vx += (tx - p.x) * 0.035
-          p.vy += (ty - p.y) * 0.035
-          const dx = p.x - pointer.x, dy = p.y - pointer.y
-          const d2 = dx * dx + dy * dy
-          if (d2 < R * R) {
-            const d = Math.sqrt(d2) || 1
-            const f = (1 - d / R) * 4
-            p.vx += (dx / d) * f; p.vy += (dy / d) * f
-          }
-          p.vx *= 0.88; p.vy *= 0.88
-          p.x += p.vx; p.y += p.vy
+        p.vx += (p.hx - p.x) * 0.03
+        p.vy += (p.hy - p.y) * 0.03
+        const dx = p.x - pointer.x, dy = p.y - pointer.y
+        const d2 = dx * dx + dy * dy
+        if (d2 < R * R) {
+          const d = Math.sqrt(d2) || 1
+          const f = (1 - d / R) * 4
+          p.vx += (dx / d) * f; p.vy += (dy / d) * f
         }
-        draw()
+        p.vx *= 0.87; p.vy *= 0.87
+        p.x += p.vx; p.y += p.vy
+        ctx.fillStyle = `rgb(${p.r},${p.g},${p.b})`
+        ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size)
       }
-      raf = requestAnimationFrame(step)
+      raf = requestAnimationFrame(frame)
     }
 
     const onMove = (e: PointerEvent) => {
@@ -116,35 +82,40 @@ export default function ParticlePortrait({ src, alt, className = '' }: ParticleP
       pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top
     }
     const onLeave = () => { pointer.x = pointer.y = -9999 }
-
-    const img = new Image()
-    img.onload = () => {
-      readColors()
-      resize()
-      build(img)
-      if (reduced) draw()
-      else raf = requestAnimationFrame(step)
-    }
-    img.src = src
-
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
-    io.observe(canvas)
-    const onResize = () => { if (!particles.length) return; resize(); build(img); if (reduced) draw() }
-    window.addEventListener('resize', onResize)
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerleave', onLeave)
-    // Re-read colours when the theme changes (class/style on <html>).
-    const mo = new MutationObserver(readColors)
-    mo.observe(document.documentElement, { attributes: true })
+
+    let timer = 0
+    const img = new Image()
+    img.onload = () => {
+      resize()
+      build(img)
+      raf = requestAnimationFrame(frame)
+      timer = window.setTimeout(() => setRevealed(true), Math.max(0, SETTLE_MS - (performance.now() - start)))
+    }
+    img.onerror = () => setRevealed(true)
+    img.src = src
 
     return () => {
       cancelAnimationFrame(raf)
-      io.disconnect(); mo.disconnect()
-      window.removeEventListener('resize', onResize)
+      clearTimeout(timer)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerleave', onLeave)
     }
-  }, [src])
+  }, [src, revealed])
 
-  return <canvas ref={canvasRef} role="img" aria-label={alt} className={className} />
+  return (
+    <div className={`relative overflow-hidden rounded-[1.75rem] border border-border/60 bg-surface shadow-glow-lg ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-out ${revealed ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className={`absolute inset-0 h-full w-full transition-opacity duration-[1400ms] ease-out ${revealed ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      />
+    </div>
+  )
 }

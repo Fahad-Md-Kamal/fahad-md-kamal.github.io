@@ -112,11 +112,11 @@ export default function Hero({ profile }: HeroProps) {
 
           <div className="order-1 md:order-2 flex justify-center animate-fade-in">
             <div className="relative">
-              <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 blur-3xl" />
+              <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/30 to-secondary/30 blur-3xl" />
               <ParticlePortrait
                 src={resolveAsset(profile.avatar)}
                 alt={profile.name}
-                className="relative w-[11rem] h-[13.75rem] sm:w-[15rem] sm:h-[18.75rem] md:w-[19rem] md:h-[23.75rem] touch-pan-y"
+                className="relative w-[13rem] h-[13rem] sm:w-[16rem] sm:h-[16rem] md:w-[20rem] md:h-[20rem] touch-pan-y"
               />
             </div>
           </div>
