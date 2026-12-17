@@ -162,6 +162,7 @@ export default function ProjectModal({ project, onClose, position, prev, next, o
   }, [project.id])
 
   const isNda = project.type === 'NDA'
+  const isCompany = project.type === 'COMPANY'
   const inProgress = project.status === 'In Progress'
   const timeline = `${formatMonth(project.startDate)} – ${project.endDate ? formatMonth(project.endDate) : 'Present'}`
   const { live, github, demo } = project.links
@@ -249,8 +250,8 @@ export default function ProjectModal({ project, onClose, position, prev, next, o
               {timeline}
             </span>
             <span className={chipClass}>
-              {isNda ? <IconLock width={13} height={13} /> : <IconCode width={13} height={13} />}
-              {isNda ? 'Client work · NDA' : 'Personal project'}
+              {isNda ? <IconLock width={13} height={13} /> : isCompany ? <IconBriefcase width={13} height={13} /> : <IconCode width={13} height={13} />}
+              {isNda ? 'Client work · NDA' : isCompany ? 'Company project' : 'Personal project'}
             </span>
             {project.role && (
               <span className={chipClass}>
@@ -292,7 +293,7 @@ export default function ProjectModal({ project, onClose, position, prev, next, o
             {!hasLinks && (
               <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-border/70 px-4 text-sm text-text-secondary">
                 <IconLock width={15} height={15} />
-                {isNda ? 'Details are shared under NDA' : 'Private project'}
+                {isNda ? 'Details are shared under NDA' : isCompany ? 'Source code is private' : 'Private project'}
               </span>
             )}
           </div>

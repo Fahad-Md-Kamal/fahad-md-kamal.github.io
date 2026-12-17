@@ -144,7 +144,7 @@ export interface Project {
   id: string;
   title: string;
   shortDescription: string;
-  type: 'NDA' | 'PERSONAL';
+  type: 'NDA' | 'PERSONAL' | 'COMPANY';
   description: string;
   image: string;
   category: string;

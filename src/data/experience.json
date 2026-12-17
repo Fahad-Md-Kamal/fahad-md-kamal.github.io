@@ -47,6 +47,7 @@
       "website": "https://mevrik.com",
       "description": "Delivered the REST and real-time APIs and backend services for an omnichannel customer engagement platform.",
       "highlights": [
+        "Sat with customer-support teams to understand their day-to-day problems, worked out what they actually needed, then planned and designed the solution, including how incoming support tickets are distributed to agents",
         "Partnered with frontend developers to design and deliver the REST and real-time APIs powering user-facing features",
         "Developed backend services serving 3,000+ concurrent users daily at 99.9% system availability",
         "Implemented JWT-based multi-tenant auth for an Apps → Channels → Workgroups → Users access model",
