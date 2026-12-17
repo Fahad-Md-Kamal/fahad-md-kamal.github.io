@@ -20,6 +20,7 @@
         "Designed a queue-driven serverless geospatial ingestion pipeline (AWS Lambda/SQS/Athena) and led a security review",
         "Spoke directly with clients to gather requirements for the RAG report workflow and for a map-based geospatial platform, then changed or proposed plans from their feedback",
         "Proposed splitting file conversion into two Lambda tiers, small memory for the many small files and a larger-memory function (around 4 GB) for the rare large ones, so the client would not pay for large memory on every run; the client accepted the plan and it was implemented",
+        "Trained and mentored 15 fresh developers who were later hired at BJIT, and wrote documentation for the team",
         "Collaborated with product, front-end, AI, and client stakeholders in Agile/Scrum teams; shared best practices through code reviews"
       ],
       "technologies": [
@@ -55,6 +56,7 @@
         "Designed ticket distribution by topic and queue, assigning work by agent skill, availability and current ticket load",
         "Now in production use by enterprise telecom and banking customers, where agents handle support from one tool instead of several",
         "Partnered with frontend developers to design and deliver the REST and real-time APIs powering user-facing features",
+        "Mentored 3 junior engineers and wrote end-to-end documentation for several features",
         "Developed backend services serving 3,000+ concurrent users daily at 99.9% system availability",
         "Implemented JWT-based multi-tenant auth for an Apps → Channels → Workgroups → Users access model",
         "Integrated Celery with Redis (Beat scheduling, Flower monitoring) for scheduled jobs and async workflows"

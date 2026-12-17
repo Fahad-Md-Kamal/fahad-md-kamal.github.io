@@ -21,7 +21,7 @@ export default function Hero({ profile }: HeroProps) {
     { value: `${years}+`, label: 'years building production backends', color: '--primary' },
     { value: '3K+', label: 'daily users on the Mevrik platform', color: '--aqua' },
     { value: '99.9%', label: 'availability on that platform', color: '--pink' },
-    { value: '5M+', label: 'records through the data pipelines', color: '--sun' },
+    { value: '5 days', label: 'to ship a business-critical email service (3-week plan)', color: '--sun' },
   ]
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -40,13 +40,13 @@ export default function Hero({ profile }: HeroProps) {
             {profile.availability.status === 'open' && (
               <div className="inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3.5 py-1.5 text-xs sm:text-sm text-green-400 mb-5 animate-fade-in">
                 <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                Open to full-time roles
+                Open to full-time and forward-deployed engineering roles
               </div>
             )}
 
             <p className="font-mono text-sm text-aqua mb-3 animate-fade-in">Hi, I'm {profile.name}.</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-[1.08] tracking-tight mb-5 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              Full-stack engineer who designs, builds and ships <span className="gradient-text">secure, scalable systems</span>, from architecture to deployment.
+              Full-stack engineer who works with the people who use the software, then <span className="gradient-text">designs, builds and ships it</span> end to end.
             </h1>
             {profile.slogan && (
               <p className="text-lg sm:text-xl font-display font-medium text-text-primary/90 mb-3 animate-fade-in" style={{ animationDelay: '0.15s' }}>
@@ -54,16 +54,17 @@ export default function Hero({ profile }: HeroProps) {
               </p>
             )}
             <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-xl mx-auto md:mx-0 mb-7 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              Python, Go and Rust backends, React frontends and the AWS infrastructure that runs them, across healthcare, SaaS and data platforms.
+              Python, Go and Rust backends, React frontends and the AWS infrastructure that runs them. I talk directly to customers and stakeholders, demo early and iterate until it is used, across healthcare, SaaS and data platforms.
             </p>
 
             <ul className="mb-7 flex flex-wrap justify-center gap-2 md:justify-start animate-fade-in" style={{ animationDelay: '0.25s' }} aria-label="What I do">
               {[
-                { label: 'Backend', color: '--primary' },
-                { label: 'Frontend', color: '--lime' },
-                { label: 'Architecture', color: '--secondary' },
-                { label: 'DevOps', color: '--aqua' },
-                { label: 'Team lead', color: '--pink' },
+                { label: 'Customer discovery', color: '--primary' },
+                { label: 'Full-stack build', color: '--lime' },
+                { label: 'Demo & iterate', color: '--secondary' },
+                { label: 'AWS & DevOps', color: '--aqua' },
+                { label: 'AI / RAG', color: '--pink' },
+                { label: 'Mentoring', color: '--sun' },
               ].map(({ label, color }) => (
                 <li
                   key={label}
@@ -94,7 +95,7 @@ export default function Hero({ profile }: HeroProps) {
                 <span className="flex items-center gap-2"><IconMail className="w-4 h-4" />Email me</span>
               </Button>
               <Button onClick={() => scrollTo('highlights')} size="lg" variant="ghost" className="flex-1 sm:flex-none">
-                View my work
+                See how I work
               </Button>
             </div>
 

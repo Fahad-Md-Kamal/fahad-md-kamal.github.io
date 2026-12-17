@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export const SECTION_IDS = [
-  'hero', 'highlights', 'experience', 'projects', 'skills', 'about', 'testimonials',
+  'hero', 'highlights', 'how-i-work', 'experience', 'projects', 'skills', 'about', 'testimonials',
   'education', 'github', 'blogs', 'contact',
 ]
 

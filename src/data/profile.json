@@ -1,8 +1,8 @@
 {
   "name": "Fahad Md Kamal",
   "role": "Full-Stack Software Engineer",
-  "slogan": "I build backends that stay up and AI features that actually ship.",
-  "tagline": "Full-stack software engineer with 6+ years building production multi-tenant SaaS, healthcare, and data platforms: architecture, backend, frontend, and AWS deployment, with Generative AI integration and secure system design. Open to full-time roles, remote-friendly.",
+  "slogan": "I sit with the people who use the software, then build and ship what they actually need.",
+  "tagline": "Full-stack software engineer with 6+ years building production multi-tenant SaaS, healthcare, and data platforms. I work directly with customers and stakeholders, from discovery and demos to production, across architecture, backend, frontend, and AWS deployment, with Generative AI integration. Open to full-time and forward-deployed engineering roles, remote-friendly.",
   "summary": "Full-stack software engineer with 6+ years building production multi-tenant SaaS, healthcare, and data platforms across enterprise, fintech, and cybersecurity, strongest on backend and cloud. Designs scalable, fault-tolerant distributed services in Python (Django, DRF, FastAPI), Go and Rust, builds React and TypeScript frontends, deploys on AWS with Terraform and Docker, integrating Generative AI APIs (Azure OpenAI, OpenAI, Claude) and LangChain RAG pipelines into production as containerized, CI/CD-enabled services.",
   "technicalSummary": "Strong in relational and NoSQL data modeling (PostgreSQL, MySQL, Cosmos DB, Elasticsearch, Redis), with pipelines processing 5M+ records, ~30% faster API responses, and a platform serving 3,000+ concurrent daily users at 99.9% availability. Experienced in secure system design (RBAC/IAM, MFA, envelope encryption, audit logging) and LLM workflows including RAG and speech-to-structured-data pipelines. Currently building AEGIS, a healthcare platform with secure patient records and AI-assisted clinical documentation.",
   "location": "Dhaka, Bangladesh",
@@ -27,7 +27,7 @@
   },
   "availability": {
     "status": "open",
-    "message": "Open to full-time roles (remote-friendly)."
+    "message": "Open to full-time and forward-deployed engineering roles (remote-friendly)."
   },
   "stats": {
     "yearsExperience": "6+",

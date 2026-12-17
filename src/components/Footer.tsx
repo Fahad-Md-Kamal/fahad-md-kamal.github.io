@@ -29,7 +29,7 @@ const EXPLORE_LINKS = [
 ]
 
 const AVAILABILITY: Record<Profile['availability']['status'], { label: string; dot: string; tone: string }> = {
-  open: { label: 'Open to full-time roles', dot: 'bg-green-500 animate-pulse', tone: 'border-green-500/25 bg-green-500/10 text-green-400' },
+  open: { label: 'Open to full-time and forward-deployed roles', dot: 'bg-green-500 animate-pulse', tone: 'border-green-500/25 bg-green-500/10 text-green-400' },
   busy: { label: 'Limited availability', dot: 'bg-amber-500', tone: 'border-amber-500/30 bg-amber-500/10 text-amber-400' },
   closed: { label: 'Not taking new work', dot: 'bg-text-secondary', tone: 'border-border/60 bg-surface text-text-secondary' },
 }

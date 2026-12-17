@@ -24,7 +24,7 @@ export default function Highlights() {
             <div className="section-eyebrow"><RevealText text="Selected work" /></div>
             <RevealText as="h2" text="Three things I'm proud of" className="section-title mb-3" />
             <p className="text-lg text-text-secondary max-w-2xl leading-relaxed">
-              The short version: the problem, what I built, and what changed.
+              The short version: the problem, who I worked with, what I built, and what changed.
             </p>
           </Reveal>
 

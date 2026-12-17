@@ -54,6 +54,7 @@ export default function Header({ profile, hasTestimonials = false }: HeaderProps
 
   const navLinks = [
     { label: 'Highlights', href: '#highlights' },
+    { label: 'How I work', href: '#how-i-work' },
     { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
     { label: 'Skills', href: '#skills' },

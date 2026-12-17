@@ -1,40 +1,54 @@
 {
   "highlights": [
     {
-      "id": "rag",
+      "id": "mevrik",
       "accent": "coral",
+      "metric": "5 days",
+      "metricLabel": "to build the email service, planned for 3 weeks",
+      "title": "Customer-care platform (Mevrik DCX)",
+      "problem": "Support agents at enterprise telecom and banking customers juggled several disconnected tools, and the business depended on a new email channel.",
+      "built": "Worked with their managers and agents to design a unified platform with skill-based ticket routing, demoing and beta-releasing each feature, and built the email service in 5 days.",
+      "company": "Mevrik DCX",
+      "tech": [
+        "Python",
+        "Django",
+        "Celery",
+        "Redis"
+      ],
+      "projectId": "2"
+    },
+    {
+      "id": "rag",
+      "accent": "aqua",
       "metric": "60%",
       "metricLabel": "less manual reporting",
       "title": "AI report generation (RAG)",
       "problem": "Analysts spent hours turning audio and video into business-ready reports by hand.",
-      "built": "A LangChain + Azure OpenAI workflow that turns raw media into structured, reviewable reports.",
+      "built": "A LangChain + Azure OpenAI workflow that turns raw media into structured, reviewable reports, with requirements gathered directly from the client.",
       "company": "BJIT",
-      "tech": ["LangChain", "Azure OpenAI", "FastAPI"],
+      "tech": [
+        "LangChain",
+        "Azure OpenAI",
+        "FastAPI"
+      ],
       "projectId": "ai-1"
     },
     {
       "id": "geo",
-      "accent": "aqua",
+      "accent": "violet",
       "metric": "5M+",
       "metricLabel": "records processed",
       "title": "Serverless geospatial pipeline",
       "problem": "Clients uploaded CSV, Shapefile and KML files that were too slow to query at scale.",
-      "built": "A queue-driven AWS pipeline (Lambda, SQS, Athena) that converts uploads to geoparquet, plus a security review of the query layer.",
+      "built": "A queue-driven AWS pipeline (Lambda, SQS, Athena) that converts uploads to geoparquet, shaped by client feedback, including a two-tier Lambda design, plus a security review of the query layer.",
       "company": "BJIT",
-      "tech": ["AWS Lambda", "SQS", "Athena", "PostGIS"],
+      "tech": [
+        "AWS Lambda",
+        "SQS",
+        "Athena",
+        "PostGIS"
+      ],
       "projectId": "8"
-    },
-    {
-      "id": "aegis",
-      "accent": "violet",
-      "metric": "AI + PHI",
-      "metricLabel": "with a clinician in the loop",
-      "title": "AEGIS healthcare platform",
-      "problem": "Clinicians lose time on visit notes, and patient data demands strict privacy.",
-      "built": "A Go platform with MFA, RBAC, encryption and audit logs. AI drafts visit notes and a clinician approves every one.",
-      "company": "Personal project, solo build",
-      "tech": ["Go", "gRPC", "PostgreSQL", "React"],
-      "projectId": "9"
     }
   ]
 }

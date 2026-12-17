@@ -1,0 +1,46 @@
+{
+  "intro": "I do my best work close to the people who use the software. This is what that has looked like in practice.",
+  "steps": [
+    {
+      "id": "discover",
+      "accent": "coral",
+      "title": "Discover",
+      "summary": "Start with the people and the problem, not the ticket.",
+      "evidence": [
+        { "text": "Met customer-care managers and agents, and the customer's senior non-technical management, to learn how they really worked and what they needed.", "where": "Mevrik DCX" },
+        { "text": "Spoke directly with clients to gather requirements for a RAG report workflow and a map-based geospatial platform.", "where": "BJIT" }
+      ]
+    },
+    {
+      "id": "propose",
+      "accent": "aqua",
+      "title": "Propose",
+      "summary": "Bring options with their trade-offs, including cost.",
+      "evidence": [
+        { "text": "Proposed two Lambda tiers, small memory for common files and a larger function for rare large ones, so the client did not pay for big memory on every run. Accepted and implemented.", "where": "BJIT" },
+        { "text": "Designed support-ticket routing by topic and queue, using agent skill, availability and current ticket load.", "where": "Mevrik DCX" }
+      ]
+    },
+    {
+      "id": "ship",
+      "accent": "violet",
+      "title": "Ship in loops",
+      "summary": "Show it early, release it carefully, move fast when it matters.",
+      "evidence": [
+        { "text": "Demoed each feature to its users before release, then ran beta releases to see real-world use.", "where": "Mevrik DCX" },
+        { "text": "Built a business-critical email service end to end in 5 days against a 3-week plan, with very few bugs after release.", "where": "Mevrik DCX" }
+      ]
+    },
+    {
+      "id": "hand-over",
+      "accent": "sun",
+      "title": "Learn and hand over",
+      "summary": "Let real use change the product, then leave it easier to run.",
+      "evidence": [
+        { "text": "Added, changed or removed features from user feedback, and scaled capacity up or down around peak load.", "where": "Mevrik DCX" },
+        { "text": "Mentored 3 junior engineers and wrote end-to-end documentation for several features.", "where": "Mevrik DCX" },
+        { "text": "Trained and mentored 15 fresh developers who were later hired, and wrote further documentation for the team.", "where": "BJIT" }
+      ]
+    }
+  ]
+}

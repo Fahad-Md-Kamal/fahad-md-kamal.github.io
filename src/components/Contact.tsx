@@ -118,7 +118,7 @@ export default function Contact({ profile }: ContactProps) {
             </div>
             <RevealText as="h2" text="Contact" className="section-title mb-4" />
             <p className="text-lg text-text-secondary max-w-3xl leading-relaxed">
-              Open to full-time full-stack engineering roles, remote-friendly. The quickest way to reach me is email, and I reply within 24 hours.
+              Open to full-time full-stack and forward-deployed engineering roles, remote-friendly. The quickest way to reach me is email, and I reply within 24 hours.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a

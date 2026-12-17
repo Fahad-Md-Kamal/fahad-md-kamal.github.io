@@ -3,6 +3,7 @@ import AmbientBackground from './components/AmbientBackground'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Highlights from './components/Highlights'
+import HowIWork from './components/HowIWork'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
@@ -62,6 +63,7 @@ function App() {
       <main>
         <Hero profile={profile} projectCount={totalProjects} />
         <Highlights />
+        <HowIWork />
         <Experience experience={experience} profile={profile} />
         <Projects projects={projects} />
         <Skills skills={skills} projects={projects} />
