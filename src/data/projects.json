@@ -506,7 +506,8 @@
       ],
       "lessons": [
         "Model multi-tenancy in the auth layer early. The Apps → Channels → Workgroups → Users hierarchy made permissions predictable as tenants grew.",
-        "Rent infrastructure that is not your differentiator. A hosted push service was simpler to run than operating real-time connections in-house."
+        "Rent infrastructure that is not your differentiator. A hosted push service was simpler to run than operating real-time connections in-house.",
+        "Sit with the people who use the tool. Talking to customer-care managers and agents about their daily work, then demoing each feature and beta-releasing it, shaped what we kept, changed and removed."
       ]
     },
     {
