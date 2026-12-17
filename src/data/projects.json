@@ -839,7 +839,8 @@
       ],
       "lessons": [
         "Move heavy work off the request path. An S3 → SQS → Lambda pipeline kept uploads and conversion separate from the API.",
-        "Security reviews pay off. Catching a query-builder injection risk early is much cheaper than finding it in production."
+        "Security reviews pay off. Catching a query-builder injection risk early is much cheaper than finding it in production.",
+        "Size compute to the common case. Talking it through with the client led to two Lambda tiers: small resources for typical files and a larger-memory function for the rare large ones, so the large-memory cost is not paid on every run. The client accepted the plan and it was implemented."
       ]
     },
     {

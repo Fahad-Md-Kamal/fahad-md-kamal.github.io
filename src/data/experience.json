@@ -18,6 +18,8 @@
         "Improved API response times by ~30% through Elasticsearch-backed query optimization and performance tuning",
         "Built production LangChain and Azure OpenAI RAG workflow cutting manual report generation by 60%",
         "Designed a queue-driven serverless geospatial ingestion pipeline (AWS Lambda/SQS/Athena) and led a security review",
+        "Spoke directly with clients to gather requirements for the RAG report workflow and for a map-based geospatial platform, then changed or proposed plans from their feedback",
+        "Proposed splitting file conversion into two Lambda tiers, small memory for the many small files and a larger-memory function (around 4 GB) for the rare large ones, so the client would not pay for large memory on every run; the client accepted the plan and it was implemented",
         "Collaborated with product, front-end, AI, and client stakeholders in Agile/Scrum teams; shared best practices through code reviews"
       ],
       "technologies": [
@@ -48,7 +50,7 @@
       "description": "Delivered the REST and real-time APIs and backend services for an omnichannel customer engagement platform.",
       "highlights": [
         "Worked directly with customer-care managers and agents at enterprise telecom and banking customers to learn how they handled support across several disconnected tools, then designed unified features around what they actually needed. Also met the customer's senior, non-technical management to agree priorities",
-        "Built the email service feature end to end, from design to deployment, in 5 days for a capability the company's business depended on, with very few bugs after release",
+        "Built the email service feature end to end, from design to deployment, in 5 days against a 3-week plan, for a capability the company's business depended on, with very few bugs after release",
         "Demoed each feature to those users before release and ran beta releases to see real-world use, then added, changed or removed features and scaled capacity up or down around peak load based on their feedback",
         "Designed ticket distribution by topic and queue, assigning work by agent skill, availability and current ticket load",
         "Now in production use by enterprise telecom and banking customers, where agents handle support from one tool instead of several",
